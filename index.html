@@ -950,9 +950,9 @@ function runGlobalSiteSearch(){
  if(!globalSearchResults)return;
  globalSearchResults.innerHTML="";
  if(!q){globalSearchResults.classList.remove("show");return}
- const links=[...document.querySelectorAll("a[href]")].filter(a=>!a.closest(".site-global-search")&&!a.closest(".nav"));
+ const links=[...document.querySelectorAll("a[href]")].filter(a=>!a.closest(".site-global-search"));
  const matches=links.map(a=>({a,title:(a.innerText||a.getAttribute("aria-label")||a.title||"").replace(/\s+/g," ").trim(),detail:(a.querySelector("span")?.innerText||a.href||"").replace(/\s+/g," ").trim()})).filter(x=>x.title&&(x.title+" "+x.detail+" "+x.a.href).toLocaleLowerCase().includes(q));
- const unique=matches.filter((x,i)=>matches.findIndex(y=>y.a.href===x.a.href&&y.title===x.title)===i).slice(0,10);
+ const unique=matches.filter((x,i)=>matches.findIndex(y=>y.a.href===x.a.href&&y.title===x.title)===i);
  if(!unique.length){const empty=document.createElement("div");empty.className="site-global-search-empty";empty.textContent="कुनै लिंक भेटिएन। अर्को शब्द लेख्नुहोस्।";globalSearchResults.append(empty)}
  else unique.forEach(x=>{const a=document.createElement("a");a.href=x.a.href;a.target=x.a.target||"_self";a.rel=x.a.rel||"";a.textContent=x.title;const small=document.createElement("small");small.textContent=x.a.closest("section")?.querySelector(".sectionHead h2")?.innerText||"वेबसाइट लिंक";a.append(small);globalSearchResults.append(a)});
  globalSearchResults.classList.add("show");
