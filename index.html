@@ -137,10 +137,10 @@ body.dark #newspapers> .wrap>p,body.dark #sharemarket> .wrap>p{background:#fffff
 
 /* Five colorful 3D checkbox-style section shortcuts */
 .quick-services{background:linear-gradient(120deg,#edf1ff,#f4faff);padding:38px 0}
-.quick-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.quick-tile{min-height:112px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;border-radius:17px;border:1px solid #ffffff99;box-shadow:0 7px 0 #1c294b55,0 13px 22px #1c294b25,inset 0 2px 5px #ffffff55;transition:transform .18s ease,box-shadow .18s ease}
-.quick-tile:hover{transform:translateY(-5px);box-shadow:0 10px 0 #1c294b55,0 20px 28px #1c294b35,inset 0 2px 5px #ffffff66}
-.quick-tile b{font-size:14px;line-height:1.35}
+.quick-grid{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:16px}
+.quick-tile{width:max-content;max-width:100%;min-height:0;padding:11px 16px;display:inline-flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;text-align:left;color:#fff;border-radius:13px;border:1px solid #ffffff99;box-shadow:0 5px 0 #1c294b55,0 9px 16px #1c294b25,inset 0 2px 5px #ffffff55;transition:transform .18s ease,box-shadow .18s ease}
+.quick-tile:hover{transform:translateY(-4px);box-shadow:0 8px 0 #1c294b55,0 16px 22px #1c294b35,inset 0 2px 5px #ffffff66}
+.quick-tile b{font-size:14px;line-height:1.35;white-space:normal}
 .check3d{width:30px;height:30px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dfe7ff);color:#26365e;border:2px solid #ffffff;border-radius:8px;font:900 20px Inter,sans-serif;box-shadow:0 4px 0 #111b3c66,0 6px 10px #101a3c55,inset 0 1px 3px #fff}
 .q-share{background:linear-gradient(145deg,#ffad42,#e66b1e)}
 .q-gov{background:linear-gradient(145deg,#32c9a2,#07866e)}
@@ -151,8 +151,8 @@ body.dark #newspapers> .wrap>p,body.dark #sharemarket> .wrap>p{background:#fffff
 .social-media-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 .social-media-grid .social-card{min-height:145px}
 #sharemarket,#government,#payment-wallets,#newspapers,#social-media{scroll-margin-top:95px}
-@media(max-width:900px){.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.social-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-tile{min-height:105px}.social-media-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.social-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.quick-tile{padding:10px 12px}.quick-tile b{font-size:12px}.social-media-grid{grid-template-columns:1fr}}
 
 </style>
 <meta name="theme-color" content="#edf3ff">
