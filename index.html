@@ -206,6 +206,12 @@ body.dark #newspapers> .wrap>p,body.dark #sharemarket> .wrap>p{background:#fffff
 .payment-wallet-grid .wallet-official-logo{width:1.5in;height:1.5in;max-width:100%;object-fit:contain;display:block;background:#fff;border-radius:12px;padding:8px;box-sizing:border-box;box-shadow:0 4px 9px rgba(0,0,0,.2)}
 @media(max-width:760px){.payment-wallet-grid .wallet-official-logo{width:42px;height:42px;min-width:42px;min-height:42px;padding:4px;border-radius:8px}}
 
+
+/* Nepal News cards: shrink only the colored boxes; keep logo/icon sizes unchanged */
+#newsLinks .skill{padding:3px 2px;gap:2px;min-height:0;border-radius:8px;box-shadow:0 3px 0 rgba(10,35,70,.55),0 6px 10px rgba(20,35,70,.16),inset 0 1px 3px rgba(255,255,255,.3)}
+#newsLinks .skill:nth-child(4n+2),#newsLinks .skill:nth-child(4n+3),#newsLinks .skill:nth-child(4n){box-shadow:0 3px 0 rgba(35,20,70,.55),0 6px 10px rgba(35,25,70,.16),inset 0 1px 3px rgba(255,255,255,.3)}
+@media(max-width:760px){#newsLinks .skill{padding:3px 2px;gap:2px;border-radius:7px}}
+
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
