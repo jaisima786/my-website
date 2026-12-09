@@ -91,6 +91,33 @@ body.dark .theme-toggle{background:#303a5c;color:#ffe49a;border-color:#6876a0}
 .nav .links a:hover{color:#fff;transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 7px 0 #202b4b55,0 12px 18px #26345a35}
 .nav .links a:active{transform:translateY(2px);box-shadow:0 2px 0 #202b4b55}
 @media(max-width:760px){.nav .links{gap:12px}.nav .links a{width:100%;justify-content:flex-start;padding:12px 15px;box-shadow:0 4px 0 #202b4b44,0 7px 12px #26345a20}.nav .links{max-height:calc(100vh - 80px);overflow-y:auto}}
+
+/* Premium 3D backgrounds for Nepal News and Share Market */
+#newspapers,#sharemarket{position:relative;isolation:isolate;overflow:hidden;padding:82px 0}
+#newspapers{background:radial-gradient(ellipse at 8% 12%,#ffe0a8 0,transparent 34%),radial-gradient(ellipse at 92% 88%,#c9c5ff 0,transparent 36%),linear-gradient(130deg,#fff8e9 0%,#f4f1ff 52%,#e9f8ff 100%)!important}
+#sharemarket{background:radial-gradient(ellipse at 5% 90%,#a8f0df 0,transparent 34%),radial-gradient(ellipse at 94% 10%,#c9d5ff 0,transparent 35%),linear-gradient(130deg,#e9f7ff 0%,#edf0ff 52%,#f7edff 100%)!important}
+#newspapers:before,#sharemarket:before{content:"";position:absolute;z-index:-1;width:300px;height:300px;border-radius:50%;filter:blur(2px);opacity:.45;pointer-events:none}
+#newspapers:before{right:-105px;top:-130px;background:linear-gradient(135deg,#ffb45e,#a78bfa);box-shadow:0 25px 70px #9470d455}
+#sharemarket:before{left:-120px;bottom:-150px;background:linear-gradient(135deg,#38d9bd,#6478f5);box-shadow:0 25px 70px #4e70d455}
+#newspapers .sectionHead,#sharemarket .sectionHead{position:relative}
+#newspapers .sectionHead small,#sharemarket .sectionHead small{display:inline-block;padding:5px 12px;border-radius:999px;letter-spacing:.09em;background:#ffffffb8;border:1px solid #ffffff;box-shadow:0 5px 15px #35456b18}
+#newspapers .sectionHead h2,#sharemarket .sectionHead h2{text-shadow:0 2px 0 #ffffffa8}
+#newspapers .skillgrid a,#sharemarket .skillgrid a{position:relative;overflow:hidden;min-height:154px;padding:20px;border-radius:18px;border:1px solid #ffffffd9;background:linear-gradient(145deg,#ffffffed,#f7f8ffdf);box-shadow:0 7px 0 #6776a522,0 14px 26px #36466c20,inset 0 1px 0 #fff;transform:perspective(850px) translateY(0) rotateX(0);transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+#newspapers .skillgrid a:after,#sharemarket .skillgrid a:after{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:4px;background:linear-gradient(90deg,#ff9c57,#8b70ef,#27c6b0);opacity:.9}
+#newspapers .skillgrid a:hover,#sharemarket .skillgrid a:hover{transform:perspective(850px) translateY(-7px) rotateX(2deg);box-shadow:0 10px 0 #6776a522,0 24px 34px #36466c30,inset 0 1px 0 #fff;filter:saturate(1.08)}
+#newspapers .market-logo,#sharemarket .market-logo{width:48px;height:48px;border-radius:13px;padding:7px;box-shadow:0 5px 12px #26385b18;border-color:#e5e8f5}
+#newspapers .skillgrid a span,#sharemarket .skillgrid a span{margin-top:5px}
+#newspapers> .wrap>p,#sharemarket> .wrap>p{background:#ffffffa8;border:1px solid #ffffffb8;border-radius:13px;padding:12px 15px}
+body.dark #newspapers{background:radial-gradient(ellipse at 8% 12%,#55402d 0,transparent 34%),radial-gradient(ellipse at 92% 88%,#39315e 0,transparent 36%),linear-gradient(130deg,#171d32,#24213c 55%,#172b3b)!important}
+body.dark #sharemarket{background:radial-gradient(ellipse at 5% 90%,#174c49 0,transparent 34%),radial-gradient(ellipse at 94% 10%,#303d70 0,transparent 35%),linear-gradient(130deg,#142b3b,#202744 52%,#30213e)!important}
+body.dark #newspapers .sectionHead small,body.dark #sharemarket .sectionHead small{background:#ffffff14;border-color:#ffffff25}
+body.dark #newspapers .sectionHead h2,body.dark #sharemarket .sectionHead h2{text-shadow:none}
+body.dark #newspapers .skillgrid a,body.dark #sharemarket .skillgrid a{background:linear-gradient(145deg,#26314d,#202941);border-color:#536080;box-shadow:0 7px 0 #080d1b66,0 15px 28px #05091655,inset 0 1px 0 #ffffff18;color:#f1efff}
+body.dark #newspapers .skillgrid a:hover,body.dark #sharemarket .skillgrid a:hover{box-shadow:0 10px 0 #080d1b66,0 24px 34px #05091688,inset 0 1px 0 #ffffff18}
+body.dark #newspapers .skillgrid a span,body.dark #sharemarket .skillgrid a span{color:#c2c0d5}
+body.dark #newspapers> .wrap>p,body.dark #sharemarket> .wrap>p{background:#ffffff0d;border-color:#ffffff20;color:#c2c0d5}
+@media(max-width:760px){#newspapers,#sharemarket{padding:58px 0}#newspapers .skillgrid a,#sharemarket .skillgrid a{min-height:130px}}
+
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
