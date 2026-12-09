@@ -635,7 +635,21 @@ html body #social-media .social-copy strong{display:none!important}
 .quick-layout{display:grid;grid-template-columns:minmax(0,1fr) 2.55in;gap:24px;align-items:start}
 .quick-main{grid-column:1;grid-row:1}
 .quick-profile{grid-column:2;grid-row:1}
-.quick-profile{box-sizing:border-box;width:2.55in;padding:12px;border-radius:18px;background:linear-gradient(145deg,#ffffff,#e8edff);border:1px solid #cfd8f3;box-shadow:0 8px 0 #7b86ad55,0 14px 24px #26345b22,inset 0 2px 6px #fff;display:flex;flex-direction:column;align-items:center;text-align:left}
+.quick-profile{position:relative;box-sizing:border-box;width:2.55in;padding:12px;border-radius:18px;background:linear-gradient(145deg,#ffffff,#e8edff);border:1px solid #cfd8f3;box-shadow:0 8px 0 #7b86ad55,0 14px 24px #26345b22,inset 0 2px 6px #fff;display:flex;flex-direction:column;align-items:center;text-align:left}
+.site-global-search{position:relative;width:100%;margin:0 0 12px;z-index:5}
+.site-global-search-box{display:flex;align-items:center;gap:8px;width:100%;height:42px;padding:0 11px;border:1px solid #c8d3ef;border-radius:13px;background:#fff;box-shadow:0 4px 12px #25345b18}
+.site-global-search-box .search-icon{font-size:18px;line-height:1}
+.site-global-search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#24304b;font:600 13px Inter,"Noto Sans Devanagari","Segoe UI",sans-serif}
+.site-global-search-box input::placeholder{color:#77819a;font-weight:500}
+.site-global-search-results{display:none;position:absolute;top:48px;left:0;right:0;max-height:260px;overflow:auto;background:#fff;border:1px solid #cbd5ed;border-radius:13px;box-shadow:0 12px 28px #18244730;padding:5px;z-index:20}
+.site-global-search-results.show{display:block}
+.site-global-search-results a{display:block;padding:9px 10px;border-radius:9px;color:#25345b;text-decoration:none;font-size:12px;font-weight:700;line-height:1.35}
+.site-global-search-results a:hover{background:#edf2ff;color:#5144b5}
+.site-global-search-results small{display:block;margin-top:3px;color:#78839b;font-size:10px;font-weight:500}
+.site-global-search-empty{padding:10px;color:#78839b;font-size:12px}
+body.dark .site-global-search-box,body.dark .site-global-search-results{background:#202a43;border-color:#536080}
+body.dark .site-global-search-box input,body.dark .site-global-search-results a{color:#f1f3ff}
+body.dark .site-global-search-results a:hover{background:#35415f}
 .quick-profile-photo{display:block;width:2in;height:2.5in;object-fit:cover;object-position:center 18%;border-radius:12px;border:2px solid #fff;box-shadow:0 5px 12px #18244744}
 .quick-profile-details{width:2in;margin-top:10px;color:#25304a;font-family:Inter,"Noto Sans Devanagari","Noto Sans", "Segoe UI",sans-serif}
 .quick-profile-details h3{font-size:16px;line-height:1.35;text-align:center;margin:0 0 10px;color:#4d45b5;font-weight:800;letter-spacing:.1px}
@@ -715,6 +729,7 @@ html body #social-media .social-copy strong{display:none!important}
 <main id="home"><div class="profile-ticker" aria-label="वेबसाइट परिचय र नयाँ अपडेट"><div class="profile-ticker-track"><span>नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span><span aria-hidden="true">नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span></div></div>
 <section id="quick-services" class="quick-services"><div class="wrap"><div class="quick-layout">
 <aside class="quick-profile" aria-label="व्यक्तिगत प्रोफाइल">
+  <div class="site-global-search"><div class="site-global-search-box"><span class="search-icon" aria-hidden="true">🔎</span><input id="siteGlobalSearchInput" type="search" placeholder="eSewa, MeroShare, TV खोज्नुहोस्..." aria-label="वेबसाइटका सबै लिंक खोज्नुहोस्" autocomplete="off"></div><div id="siteGlobalSearchResults" class="site-global-search-results" role="listbox"></div></div>
   <img class="quick-profile-photo" src="profile-salim.jpg" alt="सलिम मियाँ धोबीको फोटो">
   <div class="quick-profile-details">
     <h3>सलिम मियाँ धोबी</h3>
@@ -928,6 +943,24 @@ document.getElementById('profilePhotoUpload').addEventListener('click',async()=>
  if(old.length)await supabase.storage.from('gallery').remove(old);
  input.value='';status.textContent='प्रोफाइल फोटो सफलतापूर्वक बदलियो।';button.disabled=false;await loadProfilePhoto();
 });
+const globalSearchInput=document.getElementById("siteGlobalSearchInput");
+const globalSearchResults=document.getElementById("siteGlobalSearchResults");
+function runGlobalSiteSearch(){
+ const q=(globalSearchInput?.value||"").trim().toLocaleLowerCase();
+ if(!globalSearchResults)return;
+ globalSearchResults.innerHTML="";
+ if(!q){globalSearchResults.classList.remove("show");return}
+ const links=[...document.querySelectorAll("a[href]")].filter(a=>!a.closest(".site-global-search")&&!a.closest(".nav"));
+ const matches=links.map(a=>({a,title:(a.innerText||a.getAttribute("aria-label")||a.title||"").replace(/\s+/g," ").trim(),detail:(a.querySelector("span")?.innerText||a.href||"").replace(/\s+/g," ").trim()})).filter(x=>x.title&&(x.title+" "+x.detail+" "+x.a.href).toLocaleLowerCase().includes(q));
+ const unique=matches.filter((x,i)=>matches.findIndex(y=>y.a.href===x.a.href&&y.title===x.title)===i).slice(0,10);
+ if(!unique.length){const empty=document.createElement("div");empty.className="site-global-search-empty";empty.textContent="कुनै लिंक भेटिएन। अर्को शब्द लेख्नुहोस्।";globalSearchResults.append(empty)}
+ else unique.forEach(x=>{const a=document.createElement("a");a.href=x.a.href;a.target=x.a.target||"_self";a.rel=x.a.rel||"";a.textContent=x.title;const small=document.createElement("small");small.textContent=x.a.closest("section")?.querySelector(".sectionHead h2")?.innerText||"वेबसाइट लिंक";a.append(small);globalSearchResults.append(a)});
+ globalSearchResults.classList.add("show");
+}
+globalSearchInput?.addEventListener("input",runGlobalSiteSearch);
+globalSearchInput?.addEventListener("keydown",e=>{if(e.key==="Escape"){globalSearchInput.value="";runGlobalSiteSearch()}if(e.key==="Enter"){const first=globalSearchResults?.querySelector("a");if(first)first.click()}});
+document.addEventListener("click",e=>{if(!e.target.closest(".site-global-search"))globalSearchResults?.classList.remove("show")});
+
 const galleryBucket='gallery';
 const galleryStatus=document.getElementById('galleryStatus');
 let galleryPhotoItems=[],galleryPhotoIndex=0;
