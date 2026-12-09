@@ -679,6 +679,18 @@ html body #social-media .social-copy strong{display:none!important}
 .updates-search-wrap button{border:0;border-radius:8px;padding:6px 10px;background:#e4e9ff;color:#394b91;font-weight:700;cursor:pointer}
 .updates-search-status{margin:0 0 12px;color:var(--muted);font-size:14px}
 @media(max-width:560px){.updates-search-wrap{width:100%;padding:8px 10px}.updates-search-wrap input{font-size:14px}}
+/* Responsive photo gallery and admin uploader */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gallery-photo-card{overflow:hidden;border-radius:15px;background:linear-gradient(145deg,#fff,#e9edff);border:1px solid #d7def3;box-shadow:0 5px 0 #56628b22,0 9px 18px #26345b12}
+.gallery-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery-photo-name{padding:7px 10px;font-size:12px;color:#53617d;overflow-wrap:anywhere}
+.gallery-admin input[type=file]{display:block;width:100%;padding:12px;border:1px dashed #aab6e2;border-radius:10px;background:#f7f8ff}
+.admin-gallery-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.admin-gallery-item{min-width:0;padding:7px;border:1px solid #dce2f4;border-radius:10px}
+.admin-gallery-item img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px}
+.admin-gallery-item button{margin-top:5px;width:100%}
+@media(max-width:760px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-gallery-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.gallery-grid{gap:8px}.admin-gallery-list{grid-template-columns:1fr}}
 /* Use the same original profile photo in the header brand mark */
 .brand .mark.brand-photo{display:block;width:48px;height:48px;min-width:48px;object-fit:cover;object-position:center 24%;border-radius:13px;border:1px solid #ffffff88;box-shadow:0 3px 9px #25345a33;background:transparent}
 @media(max-width:480px){.brand .mark.brand-photo{width:42px;height:42px;min-width:42px}}
@@ -761,7 +773,7 @@ html body #social-media .social-copy strong{display:none!important}
 <a class="contactCard social-card tiktok-social" href="https://www.tiktok.com/@Funny3515Short" target="_blank" rel="noopener noreferrer"><span class="social-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M29 5h7c.5 5 3 8 8 9v7c-4 0-8-2-11-5v16c0 8-6 12-13 12S8 39 8 32s5-12 13-12h2v7h-2c-3 0-6 2-6 5s2 5 5 5 6-1 6-6V5z" fill="currentColor"/></svg></span><span class="social-copy"><small>TikTok</small><strong>मेरो प्रोफाइल खोल्नुहोस् ↗</strong></span></a><a class="contactCard social-card instagram-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><span class="social-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="35" cy="13" r="2.5" fill="currentColor"/></svg></span><span class="social-copy"><small>Instagram</small><strong>Instagram खोल्नुहोस् ↗</strong></span></a>
 <a class="contactCard social-card x-social" href="https://x.com/?lang=en" target="_blank" rel="noopener noreferrer"><span class="social-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 7h8l24 34h-8L8 7zm1 34 13-15m5-7L39 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><span class="social-copy"><small>X</small><strong>X खोल्नुहोस् ↗</strong></span></a></div></div></section>
 
-<section id="gallery"><div class="wrap"><div class="sectionHead"><small>PHOTO GALLERY</small><h2>Gallery</h2></div><div class="panel gallery-empty"><h3>📸 मेरो फोटो ग्यालरी</h3><p>यहाँ मेरा फोटोहरू राखिनेछन्। चाँडै धेरै फोटोहरू हेर्न मिल्ने गरी ग्यालरी तयार गरिनेछ।</p></div></div></section>
+<section id="gallery"><div class="wrap"><div class="sectionHead"><small>PHOTO GALLERY</small><h2>📸 मेरो फोटो ग्यालरी</h2><p>फोटोहरू हेर्नुहोस्।</p></div><div id="publicGallery" class="gallery-grid"><p class="gallery-empty">अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।</p></div></div></section>
 
 <section id="television"><div class="wrap"><div class="sectionHead"><small>LIVE TELEVISION</small><h2>📺 Television TV Links</h2><p>लाइभ टिभी हेर्न तलका लिंक खोल्नुहोस्।</p></div><div class="skillgrid" id="televisionLinks">
 <a class="skill market-link television-card" href="https://webtv.nettv.com.np/livetv" target="_blank" rel="noopener noreferrer"><img class="television-logo" src="https://www.google.com/s2/favicons?domain=nettv.com.np&sz=128" alt="NETTV logo"><b>NETTV Live TV</b><span>लाइभ टेलिभिजन</span></a>
@@ -803,6 +815,15 @@ html body #social-media .social-copy strong{display:none!important}
     <div class="admin-status" id="linkStatus" aria-live="polite"></div>
     <div id="adminLinks"></div>
    </div>
+   <div class="admin-row gallery-admin">
+    <h3>📸 Gallery मा फोटो अपलोड गर्नुहोस्</h3>
+    <p>एकै पटक धेरै फोटो छान्न सक्नुहुन्छ। JPG, PNG, WEBP वा GIF (प्रत्येक फोटो बढीमा 10 MB)।</p>
+    <label for="galleryFiles">फोटो छान्नुहोस्</label>
+    <input id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+    <div class="admin-actions"><button id="galleryUpload" type="button">फोटो अपलोड गर्नुहोस्</button></div>
+    <div class="admin-status" id="galleryStatus" aria-live="polite"></div>
+    <div id="adminGallery" class="admin-gallery-list"></div>
+   </div>
    <div class="admin-actions admin-top-actions"><button id="postSave" type="button">नयाँ अपडेट प्रकाशित गर्नुहोस्</button></div>
    <label for="postTitle">शीर्षक</label><input id="postTitle" maxlength="120" placeholder="अपडेटको शीर्षक">
    <label for="postBody">विवरण</label><textarea id="postBody" maxlength="3000" placeholder="अपडेटको विवरण"></textarea>
@@ -830,7 +851,7 @@ const supabase = createClient('https://dirkhscbgifgyucqrobl.supabase.co','sb_pub
 const modal=document.getElementById('adminModal'), loginBox=document.getElementById('adminLogin'), dash=document.getElementById('adminDashboard');
 const msg=document.getElementById('adminMessage'), status=document.getElementById('adminStatus'), posts=document.getElementById('adminPosts');
 let editingId=null, editingLinkId=null;
-document.getElementById('adminOpen').addEventListener('click',async()=>{modal.classList.add('open');const {data:{session}}=await supabase.auth.getSession();showSession(!!session);if(session){loadPosts();loadLinks()}});
+document.getElementById('adminOpen').addEventListener('click',async()=>{modal.classList.add('open');const {data:{session}}=await supabase.auth.getSession();showSession(!!session);if(session){loadPosts();loadLinks();loadAdminGallery()}});
 document.getElementById('adminClose').addEventListener('click',()=>modal.classList.remove('open'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 function showSession(ok){loginBox.hidden=ok;dash.hidden=!ok;msg.textContent='';}
@@ -861,10 +882,59 @@ document.getElementById('linkSave').addEventListener('click',async()=>{const cat
 function resetLinkForm(){editingLinkId=null;['linkTitle','linkUrl','linkDescription'].forEach(id=>document.getElementById(id).value='');document.getElementById('linkCategory').value='government';document.getElementById('linkSave').textContent='लिंक सुरक्षित गर्नुहोस्';document.getElementById('linkCancel').hidden=true}
 document.getElementById('linkCancel').addEventListener('click',resetLinkForm);
 
-document.getElementById('adminSignIn').addEventListener('click',async()=>{msg.textContent='लगइन हुँदैछ...';const email=document.getElementById('adminEmail').value,password=document.getElementById('adminPassword').value;const {error}=await supabase.auth.signInWithPassword({email,password});if(error){msg.textContent='लगइन भएन: '+error.message;return}showSession(true);loadPosts();loadLinks()});
+document.getElementById('adminSignIn').addEventListener('click',async()=>{msg.textContent='लगइन हुँदैछ...';const email=document.getElementById('adminEmail').value,password=document.getElementById('adminPassword').value;const {error}=await supabase.auth.signInWithPassword({email,password});if(error){msg.textContent='लगइन भएन: '+error.message;return}showSession(true);loadPosts();loadLinks();loadAdminGallery()});
 document.getElementById('adminSignOut').addEventListener('click',async()=>{await supabase.auth.signOut();showSession(false);status.textContent='लगआउट भयो'});
 document.getElementById('postSave').addEventListener('click',async()=>{const title=document.getElementById('postTitle').value.trim(),body=document.getElementById('postBody').value.trim();if(!title||!body){status.textContent='शीर्षक र विवरण दुवै लेख्नुहोस्।';return}let q;if(editingId)q=supabase.from('site_updates').update({title,body}).eq('id',editingId);else q=supabase.from('site_updates').insert({title,body});const {error}=await q;if(error){status.textContent=error.message;return}editingId=null;document.getElementById('postTitle').value='';document.getElementById('postBody').value='';document.getElementById('postSave').textContent='अपडेट प्रकाशित गर्नुहोस्';status.textContent='सुरक्षित भयो।';loadPosts()});
 supabase.auth.onAuthStateChange((_event,session)=>showSession(!!session));
+const galleryBucket='gallery';
+const galleryStatus=document.getElementById('galleryStatus');
+async function loadGallery(){
+ const grid=document.getElementById('publicGallery');if(!grid)return;
+ const {data,error}=await supabase.storage.from(galleryBucket).list('',{limit:1000,sortBy:{column:'created_at',order:'desc'}});
+ grid.innerHTML='';
+ if(error){grid.innerHTML='<p class="gallery-empty">ग्यालरी लोड हुन सकेन।</p>';return}
+ const photos=(data||[]).filter(x=>x.id && /\.(jpe?g|png|webp|gif)$/i.test(x.name));
+ if(!photos.length){grid.innerHTML='<p class="gallery-empty">अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।</p>';return}
+ for(const p of photos){
+  const url=supabase.storage.from(galleryBucket).getPublicUrl(p.name).data.publicUrl;
+  const card=document.createElement('div');card.className='gallery-photo-card';
+  const img=document.createElement('img');img.className='gallery-photo';img.src=url;img.alt=p.name;img.loading='lazy';
+  const name=document.createElement('div');name.className='gallery-photo-name';name.textContent=p.name;
+  card.append(img,name);grid.append(card);
+ }
+}
+async function loadAdminGallery(){
+ const host=document.getElementById('adminGallery');if(!host)return;host.innerHTML='';
+ const {data,error}=await supabase.storage.from(galleryBucket).list('',{limit:1000,sortBy:{column:'created_at',order:'desc'}});
+ if(error){if(galleryStatus)galleryStatus.textContent='फोटो सूची लोड भएन: '+error.message;return}
+ for(const p of (data||[]).filter(x=>x.id && /\.(jpe?g|png|webp|gif)$/i.test(x.name))){
+  const url=supabase.storage.from(galleryBucket).getPublicUrl(p.name).data.publicUrl;
+  const item=document.createElement('div');item.className='admin-gallery-item';
+  const img=document.createElement('img');img.src=url;img.alt=p.name;img.loading='lazy';
+  const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='हटाउनुहोस्';
+  del.addEventListener('click',async()=>{if(!confirm('यो फोटो ग्यालरीबाट हटाउने?'))return;const {error}=await supabase.storage.from(galleryBucket).remove([p.name]);if(error){galleryStatus.textContent='हटाउन सकिएन: '+error.message;return}galleryStatus.textContent='फोटो हटाइयो।';loadAdminGallery();loadGallery()});
+  item.append(img,del);host.append(item);
+ }
+}
+document.getElementById('galleryUpload').addEventListener('click',async()=>{
+ const input=document.getElementById('galleryFiles'),files=[...(input.files||[])];
+ if(!files.length){galleryStatus.textContent='पहिले फोटो छान्नुहोस्।';return}
+ const allowed=['image/jpeg','image/png','image/webp','image/gif'];
+ const invalid=files.find(f=>!allowed.includes(f.type)||f.size>10*1024*1024);
+ if(invalid){galleryStatus.textContent='फोटो JPG, PNG, WEBP वा GIF हुनुपर्छ र प्रत्येक 10 MB भन्दा सानो हुनुपर्छ।';return}
+ const button=document.getElementById('galleryUpload');button.disabled=true;
+ let uploaded=0;
+ for(let i=0;i<files.length;i++){
+  const file=files[i],safeName=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-');
+  const path=Date.now()+'-'+i+'-'+safeName;
+  galleryStatus.textContent='अपलोड हुँदैछ: '+(i+1)+' / '+files.length;
+  const {error}=await supabase.storage.from(galleryBucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+  if(error){galleryStatus.textContent='अपलोड रोकियो: '+error.message+' (सफल: '+uploaded+')';button.disabled=false;return}
+  uploaded++;
+ }
+ input.value='';galleryStatus.textContent=uploaded+' वटा फोटो सफलतापूर्वक अपलोड भए।';button.disabled=false;
+ await loadAdminGallery();await loadGallery();
+});
 const updatesSearch=document.getElementById('updatesSearch'),clearUpdatesSearch=document.getElementById('clearUpdatesSearch'),updatesSearchStatus=document.getElementById('updatesSearchStatus');
 function filterPublicUpdates(){
  const q=(updatesSearch?.value||'').trim().toLocaleLowerCase();
@@ -877,6 +947,7 @@ updatesSearch?.addEventListener('input',filterPublicUpdates);
 clearUpdatesSearch?.addEventListener('click',()=>{updatesSearch.value='';filterPublicUpdates();updatesSearch.focus()});
 loadPublic();
 loadLinks();
+loadGallery();
 async function loadPublic(){const {data,error}=await supabase.from('site_updates').select('id,title,body,created_at').order('created_at',{ascending:false});const pub=document.getElementById('publicUpdates'),section=document.getElementById('siteUpdates');section.style.display='block';pub.innerHTML='';if(error||!data?.length){const empty=document.createElement('p');empty.className='update-empty';empty.textContent='अहिलेसम्म कुनै नयाँ अपडेट प्रकाशित गरिएको छैन।';pub.append(empty);return}for(const p of data){const el=document.createElement('article');el.className='item';const dot=document.createElement('span');dot.className='dot';const wrap=document.createElement('div');const h=document.createElement('h3');h.textContent=p.title;const b=document.createElement('p');b.textContent=p.body;wrap.append(h,b);el.append(dot,wrap);pub.append(el)}}
 </script>
 </body></html>
