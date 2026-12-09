@@ -156,6 +156,11 @@ body.dark #newspapers> .wrap>p,body.dark #sharemarket> .wrap>p{background:#fffff
 @media(max-width:900px){.social-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.quick-tile{padding:10px 12px}.quick-tile b{font-size:12px}.social-media-grid{grid-template-columns:1fr}}
 
+
+/* Compact digital wallet cards; logo squares are exactly 1.5 inches */
+.payment-wallet-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.payment-wallet-card{min-height:0;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.payment-wallet-card>span[role="img"]{width:1.5in!important;height:1.5in!important;min-width:1.5in;min-height:1.5in;max-width:100%;}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
