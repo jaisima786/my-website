@@ -681,6 +681,16 @@ body.dark .site-global-search-results a:hover{background:#35415f}
 .quick-profile-details .address-line,.quick-profile-details .education-line{white-space:normal}
 .quick-profile-details p:nth-of-type(2){display:flex;flex-direction:row;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
 
+/* Final profile box layout: one requested detail per line */
+.quick-profile-details .address-line,
+.quick-profile-details .education-line,
+.quick-profile-details .mobile-line{display:block!important;width:100%;margin:4px 0!important;line-height:1.4;text-align:left!important;white-space:normal!important}
+.quick-profile-details .address-line strong,.quick-profile-details .address-value,
+.quick-profile-details .education-line strong,.quick-profile-details .degree-full{display:inline!important;margin:0!important}
+.quick-profile-details .mobile-line{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center!important;gap:4px;flex-wrap:wrap;text-align:center!important}
+.quick-profile-details .mobile-line strong,.quick-profile-details .mobile-line a{display:inline!important;margin:0!important}
+
+
 
 .quick-main{min-width:0}
 .quick-main .sectionHead{margin-top:2px}
@@ -759,9 +769,9 @@ body.dark .site-global-search-results a:hover{background:#35415f}
   <img class="quick-profile-photo" src="profile-salim.jpg" alt="सलिम मियाँ धोबीको फोटो">
   <div class="quick-profile-details">
     <h3>सलिम मियाँ धोबी</h3>
-    <p class="address-line"><strong>Address:</strong><span class="address-value">Brahampuri-3 (sarlahi), Nepal</span></p>
-    <p><strong>Mobile:</strong> <a href="tel:+9779808601667">+977 9808601667</a></p>
+    <p class="address-line"><strong>Address:</strong> <span class="address-value">Brahampuri-3 (sarlahi), Nepal</span></p>
     <p class="education-line"><strong>Education:</strong> <span class="degree-full">Bachelor of Business Studies</span></p>
+    <p class="mobile-line"><strong>Mobile:</strong> <a href="tel:+9779808601667">+977 9808601667</a></p>
   </div>
 </aside>
 <div class="quick-main"><div class="sectionHead"><small>QUICK ACCESS</small><h2>मुख्य सेवा तथा लिंकहरू</h2><p>कुनै पनि भाग खोल्न तलका 3D बटनमा क्लिक गर्नुहोस्।</p></div><div class="quick-grid">
