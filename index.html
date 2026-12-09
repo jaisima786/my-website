@@ -627,9 +627,9 @@ html body section#social-media .social-media-grid > a.social-card .social-copy s
 
 /* Right-aligned glowing welcome heading */
 .welcome-glow-line{width:min(1120px,92%);margin:22px auto 8px;text-align:left}
-.welcome-glow-line h1{display:inline-block;margin:0;font-size:clamp(23px,3.2vw,38px);font-weight:800;letter-spacing:.01em;background:linear-gradient(90deg,#7c3aed,#06b6d4,#f59e0b,#ec4899,#7c3aed);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px #263b73;paint-order:stroke fill;animation:welcomeShine 4s linear infinite;filter:drop-shadow(0 0 5px rgba(99,102,241,.4))}
+.welcome-glow-line h1{display:inline-block;margin:0;font-size:clamp(23px,3.2vw,38px);font-weight:800;letter-spacing:.01em;background:linear-gradient(90deg,#7c3aed,#06b6d4,#f59e0b,#ec4899,#7c3aed);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;paint-order:normal;animation:welcomeShine 4s linear infinite;filter:drop-shadow(0 0 5px rgba(99,102,241,.4))}
 @keyframes welcomeShine{to{background-position:250% center}}
-@media(max-width:760px){.welcome-glow-line{margin:15px auto 5px}.welcome-glow-line h1{font-size:clamp(20px,5vw,28px);-webkit-text-stroke:1px #263b73}}
+@media(max-width:760px){.welcome-glow-line{margin:15px auto 5px}.welcome-glow-line h1{font-size:clamp(20px,5vw,28px);-webkit-text-stroke:0}}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
