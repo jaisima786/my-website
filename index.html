@@ -622,6 +622,28 @@ html body #social-media .social-copy strong{display:none!important}
 .profile-ticker:hover .profile-ticker-track{animation-play-state:paused}
 @keyframes profileTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.profile-ticker-track{animation:none;white-space:normal}.profile-ticker{white-space:normal}}
+
+/* Quick Access profile card: portrait on the left, shortcuts on the right */
+.quick-layout{display:grid;grid-template-columns:2.55in minmax(0,1fr);gap:24px;align-items:start}
+.quick-profile{box-sizing:border-box;width:2.55in;padding:12px;border-radius:18px;background:linear-gradient(145deg,#ffffff,#e8edff);border:1px solid #cfd8f3;box-shadow:0 8px 0 #7b86ad55,0 14px 24px #26345b22,inset 0 2px 6px #fff;display:flex;flex-direction:column;align-items:center;text-align:left}
+.quick-profile-photo{display:block;width:2in;height:2.5in;object-fit:cover;object-position:center top;border-radius:12px;border:2px solid #fff;box-shadow:0 5px 12px #18244744}
+.quick-profile-details{width:2in;margin-top:10px;color:#25304a}
+.quick-profile-details h3{font-size:16px;line-height:1.25;text-align:center;margin:0 0 8px;color:#4d45b5}
+.quick-profile-details p{font-size:11px;line-height:1.45;margin:5px 0;overflow-wrap:anywhere}
+.quick-profile-details strong{color:#39466c}
+.quick-profile-details a{color:#2457b8;text-decoration:none;font-weight:700}
+.quick-main{min-width:0}
+.quick-main .sectionHead{margin-top:2px}
+.quick-main .quick-grid{gap:12px}
+.q-education{background:linear-gradient(145deg,#f7c65c,#b77913)}
+.q-gallery{background:linear-gradient(145deg,#49c6dc,#176b9b)}
+@media(max-width:760px){
+  .quick-layout{grid-template-columns:1fr;gap:18px}
+  .quick-profile{width:min(100%,2.55in);margin:0 auto}
+  .quick-main .sectionHead{text-align:center}
+  .quick-main .quick-grid{justify-content:center}
+}
+
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
@@ -629,7 +651,17 @@ html body #social-media .social-copy strong{display:none!important}
 <div class="top"><div class="wrap"><span>ब्रह्मपुरी–३, सर्लाही, नेपाल</span><span>व्यावसायिक परिचय · व्यक्तिगत पोर्टफोलियो</span></div></div>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home"><span class="mark">SM</span><span>सलिम मियाँ धोबी</span></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Day night mode बदल्नुहोस्">🌙 Night</button><button class="admin-trigger" id="adminOpen" type="button">Admin Login</button><a class="updates-top" href="#siteUpdates">✦ नयाँ अपडेट</a></div></header>
 <main id="home"><div class="profile-ticker" aria-label="वेबसाइट परिचय र नयाँ अपडेट"><div class="profile-ticker-track"><span>नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span><span aria-hidden="true">नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span></div></div>
-<section id="quick-services" class="quick-services"><div class="wrap"><div class="sectionHead"><small>QUICK ACCESS</small><h2>मुख्य सेवा तथा लिंकहरू</h2><p>कुनै पनि भाग खोल्न तलका 3D बटनमा क्लिक गर्नुहोस्।</p></div><div class="quick-grid">
+<section id="quick-services" class="quick-services"><div class="wrap"><div class="quick-layout">
+<aside class="quick-profile" aria-label="व्यक्तिगत प्रोफाइल">
+  <img class="quick-profile-photo" src="profile-salim.jpg" alt="सलिम मियाँ धोबीको फोटो">
+  <div class="quick-profile-details">
+    <h3>सलिम मियाँ धोबी</h3>
+    <p><strong>Address:</strong> ब्रह्मपुरी–३, सर्लाही, नेपाल</p>
+    <p><strong>Mobile:</strong> <a href="tel:+9779808601667">+977 9808601667</a></p>
+    <p><strong>Education:</strong> Bachelor’s Degree (B.B.S.)</p>
+  </div>
+</aside>
+<div class="quick-main"><div class="sectionHead"><small>QUICK ACCESS</small><h2>मुख्य सेवा तथा लिंकहरू</h2><p>कुनै पनि भाग खोल्न तलका 3D बटनमा क्लिक गर्नुहोस्।</p></div><div class="quick-grid">
 <a class="quick-tile q-share" href="#sharemarket"><span class="check3d">✓</span><b>1. NEPAL SHARE MARKET</b></a>
 <a class="quick-tile q-gov" href="#government"><span class="check3d">✓</span><b>2. NEPAL GOVERNMENT SERVICES</b></a>
 <a class="quick-tile q-pay" href="#payment-wallets"><span class="check3d">✓</span><b>3. DIGITAL PAYMENT SERVICES</b></a>
@@ -638,7 +670,7 @@ html body #social-media .social-copy strong{display:none!important}
 <a class="quick-tile q-social" href="#social-media"><span class="check3d">✓</span><b>6. SOCIAL MEDIA</b></a>
 <a class="quick-tile q-education" href="#education"><span class="check3d">✓</span><b>7. EDUCATION NOTES</b></a>
 <a class="quick-tile q-gallery" href="#gallery"><span class="check3d">✓</span><b>8. GALLERY</b></a>
-</div></div></section><section id="sharemarket" style="background:linear-gradient(135deg,#edf3ff,#f4edff)"><div class="wrap"><div class="sectionHead"><small>NEPAL SHARE MARKET</small><h2>शेयर बजार तथा लगानीसम्बन्धी लिंकहरू</h2><p>NEPSE कारोबार, ब्रोकर लगइन, मेरोसेयर र बजारसम्बन्धी जानकारीका उपयोगी लिंकहरू। लगइन गर्दा आफ्नो आधिकारिक वेबसाइटको ठेगाना जाँच गर्नुहोस्।</p></div><div class="skillgrid" id="marketLinks">
+</div></div></div></div></section><section id="sharemarket" style="background:linear-gradient(135deg,#edf3ff,#f4edff)"><div class="wrap"><div class="sectionHead"><small>NEPAL SHARE MARKET</small><h2>शेयर बजार तथा लगानीसम्बन्धी लिंकहरू</h2><p>NEPSE कारोबार, ब्रोकर लगइन, मेरोसेयर र बजारसम्बन्धी जानकारीका उपयोगी लिंकहरू। लगइन गर्दा आफ्नो आधिकारिक वेबसाइटको ठेगाना जाँच गर्नुहोस्।</p></div><div class="skillgrid" id="marketLinks">
 <a class="skill market-link" href="https://asknepse.com/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=asknepse.com&amp;sz=128" alt="AskNepse logo" loading="lazy">AskNepse ↗<span>AI-सञ्चालित NEPSE बजार विश्लेषण तथा जानकारी</span></a>
 
 <a class="skill market-link" href="https://sharehubnepal.com/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=sharehubnepal.com&amp;sz=128" alt="ShareHub Nepal logo" loading="lazy" onerror="this.style.display='none'">ShareHub Nepal ↗<span>शेयर बजारसम्बन्धी जानकारी तथा सेवा</span></a>
