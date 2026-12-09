@@ -212,6 +212,19 @@ body.dark #newspapers> .wrap>p,body.dark #sharemarket> .wrap>p{background:#fffff
 #newsLinks .skill:nth-child(4n+2),#newsLinks .skill:nth-child(4n+3),#newsLinks .skill:nth-child(4n){box-shadow:0 3px 0 rgba(35,20,70,.55),0 6px 10px rgba(35,25,70,.16),inset 0 1px 3px rgba(255,255,255,.3)}
 @media(max-width:760px){#newsLinks .skill{padding:3px 2px;gap:2px;border-radius:7px}}
 
+
+/* Final compact news cards: shrink only the boxes, keep the existing logos */
+#newsLinks{display:flex!important;flex-wrap:wrap!important;align-items:flex-start;gap:8px!important}
+#newsLinks .skill{flex:0 0 auto!important;width:max-content!important;min-width:112px!important;max-width:175px!important;min-height:0!important;height:auto!important;padding:5px 8px!important;gap:3px!important;border-radius:8px!important}
+#newsLinks .market-logo{width:24px!important;height:24px!important;margin:0 auto 2px!important}
+#newsLinks .skill span{font-size:9px!important;line-height:1.1!important}
+@media(max-width:760px){
+ #newsLinks{gap:6px!important}
+ #newsLinks .skill{min-width:92px!important;max-width:125px!important;padding:4px 5px!important}
+ #newsLinks .market-logo{width:22px!important;height:22px!important}
+ #newsLinks .skill span{font-size:8px!important}
+}
+
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
