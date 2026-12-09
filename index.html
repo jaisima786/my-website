@@ -528,6 +528,39 @@ html body #marketLinks.skillgrid>a.skill img.market-logo{background:transparent!
 html body #marketLinks.skillgrid>a.skill span{color:#fff!important;background:transparent!important;font-size:11px!important}
 @media(max-width:760px){html body #marketLinks.skillgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}}
 
+
+/* Social Media cards: compact 1.5 x 1 inch colorful 3D tiles */
+html body #social-media .social-media-grid{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fill,1.5in)!important;
+  grid-auto-rows:1in!important;
+  gap:12px!important;
+  align-items:stretch!important;
+}
+html body #social-media .social-media-grid>a.social-card{
+  box-sizing:border-box!important;
+  width:1.5in!important;min-width:1.5in!important;max-width:1.5in!important;
+  height:1in!important;min-height:1in!important;max-height:1in!important;
+  padding:7px!important;gap:5px!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  text-align:center!important;overflow:hidden!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;
+  border-radius:12px!important;
+  background:linear-gradient(145deg,#22c55e,#166534)!important;
+  box-shadow:0 5px 0 #14532d,0 8px 13px rgba(0,0,0,.25),inset 0 2px 5px rgba(255,255,255,.28)!important;
+}
+html body #social-media .social-media-grid>a.social-card:nth-child(6n+2){background:linear-gradient(145deg,#60a5fa,#1d4ed8)!important;box-shadow:0 5px 0 #1e3a8a,0 8px 13px rgba(0,0,0,.25),inset 0 2px 5px rgba(255,255,255,.28)!important}
+html body #social-media .social-media-grid>a.social-card:nth-child(6n+3){background:linear-gradient(145deg,#f87171,#b91c1c)!important;box-shadow:0 5px 0 #7f1d1d,0 8px 13px rgba(0,0,0,.25),inset 0 2px 5px rgba(255,255,255,.28)!important}
+html body #social-media .social-media-grid>a.social-card:nth-child(6n+4){background:linear-gradient(145deg,#334155,#020617)!important;box-shadow:0 5px 0 #020617,0 8px 13px rgba(0,0,0,.25),inset 0 2px 5px rgba(255,255,255,.28)!important}
+html body #social-media .social-media-grid>a.social-card:nth-child(6n+5){background:linear-gradient(145deg,#e879f9,#86198f)!important;box-shadow:0 5px 0 #581c87,0 8px 13px rgba(0,0,0,.25),inset 0 2px 5px rgba(255,255,255,.28)!important}
+html body #social-media .social-media-grid>a.social-card:nth-child(6n){background:linear-gradient(145deg,#64748b,#1e293b)!important;box-shadow:0 5px 0 #0f172a,0 8px 13px rgba(0,0,0,.25),inset 0 2px 5px rgba(255,255,255,.28)!important}
+html body #social-media .social-logo{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;background:transparent!important;box-shadow:none!important}
+html body #social-media .social-logo svg{width:28px!important;height:28px!important}
+html body #social-media .social-copy{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important}
+html body #social-media .social-copy small{font-size:13px!important;line-height:1.05!important;color:#fff!important}
+html body #social-media .social-copy strong{font-size:10px!important;line-height:1.05!important;color:#fff!important}
+
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
