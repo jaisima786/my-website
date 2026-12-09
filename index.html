@@ -281,6 +281,56 @@ body.dark #newspapers> .wrap>p,body.dark #sharemarket> .wrap>p{background:#fffff
 }
 #newsLinks .skill span{color:#fff!important;font-size:14px!important}
 
+
+/* Government service cards: 2in x 1.5in, larger icons and 16px text */
+#governmentLinks{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(2in,2in))!important;
+  gap:14px!important;
+  align-items:stretch!important;
+}
+#governmentLinks .market-link{
+  box-sizing:border-box!important;
+  width:2in!important;
+  min-width:2in!important;
+  max-width:2in!important;
+  height:1.5in!important;
+  min-height:1.5in!important;
+  max-height:1.5in!important;
+  padding:7px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  overflow:hidden!important;
+  text-align:center!important;
+  color:#fff!important;
+  font-size:16px!important;
+  line-height:1.08!important;
+  font-weight:800!important;
+  overflow-wrap:anywhere!important;
+  border:1px solid rgba(255,255,255,.35)!important;
+  border-radius:12px!important;
+  background:linear-gradient(145deg,#38bdf8,#075985)!important;
+  box-shadow:0 5px 0 #06466b,0 9px 14px rgba(0,0,0,.22),inset 0 2px 5px rgba(255,255,255,.28)!important;
+}
+#governmentLinks .market-link:nth-child(6n+2){background:linear-gradient(145deg,#fb7185,#9f1239)!important;box-shadow:0 5px 0 #70102d,0 9px 14px rgba(0,0,0,.22),inset 0 2px 5px rgba(255,255,255,.28)!important}
+#governmentLinks .market-link:nth-child(6n+3){background:linear-gradient(145deg,#34d399,#047857)!important;box-shadow:0 5px 0 #065f46,0 9px 14px rgba(0,0,0,.22),inset 0 2px 5px rgba(255,255,255,.28)!important}
+#governmentLinks .market-link:nth-child(6n+4){background:linear-gradient(145deg,#a78bfa,#5b21b6)!important;box-shadow:0 5px 0 #3b167b,0 9px 14px rgba(0,0,0,.22),inset 0 2px 5px rgba(255,255,255,.28)!important}
+#governmentLinks .market-link:nth-child(6n+5){background:linear-gradient(145deg,#fbbf24,#b45309)!important;box-shadow:0 5px 0 #78350f,0 9px 14px rgba(0,0,0,.22),inset 0 2px 5px rgba(255,255,255,.28)!important}
+#governmentLinks .market-link:nth-child(6n){background:linear-gradient(145deg,#2dd4bf,#0f766e)!important;box-shadow:0 5px 0 #115e59,0 9px 14px rgba(0,0,0,.22),inset 0 2px 5px rgba(255,255,255,.28)!important}
+#governmentLinks .market-logo{
+  width:35px!important;height:35px!important;min-width:35px!important;min-height:35px!important;
+  object-fit:contain!important;background:transparent!important;border:0!important;
+  border-radius:0!important;padding:0!important;margin:0 auto 2px!important;box-shadow:none!important;
+}
+#governmentLinks .market-link span{color:#fff!important;font-size:16px!important;line-height:1.05!important;font-weight:600!important}
+#governmentLinks .market-link:hover{transform:translateY(-3px)!important}
+@media(max-width:760px){
+ #governmentLinks{grid-template-columns:repeat(2,minmax(0,2in))!important;gap:9px!important}
+}
+
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
