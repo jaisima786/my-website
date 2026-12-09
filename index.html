@@ -939,6 +939,9 @@ function openGalleryLightbox(index){
 }
 function closeGalleryLightbox(){document.getElementById('galleryLightbox').classList.remove('open');document.getElementById('galleryLightboxImage').src='';document.body.style.overflow=''}
 function changeGalleryPhoto(step){openGalleryLightbox(galleryPhotoIndex+step)}
+// Expose module functions for the lightbox buttons' inline click handlers.
+window.closeGalleryLightbox=closeGalleryLightbox;
+window.changeGalleryPhoto=changeGalleryPhoto;
 document.addEventListener('keydown',e=>{if(!document.getElementById('galleryLightbox')?.classList.contains('open'))return;if(e.key==='Escape')closeGalleryLightbox();if(e.key==='ArrowRight')changeGalleryPhoto(1);if(e.key==='ArrowLeft')changeGalleryPhoto(-1)});
 async function loadGallery(){
  const grid=document.getElementById('publicGallery');if(!grid)return;
