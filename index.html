@@ -624,13 +624,19 @@ html body section#social-media .social-media-grid > a.social-card .social-copy s
 /* New 3D quick buttons for Education Notes and Gallery */
 .quick-tile.q-education{background:linear-gradient(145deg,#25b9d3,#087caa)!important;box-shadow:0 6px 0 #075a7a,0 10px 18px rgba(0,0,0,.2),inset 0 2px 5px rgba(255,255,255,.3)!important;color:#fff!important}
 .quick-tile.q-gallery{background:linear-gradient(145deg,#a78bfa,#6845d8)!important;box-shadow:0 6px 0 #49309b,0 10px 18px rgba(0,0,0,.2),inset 0 2px 5px rgba(255,255,255,.3)!important;color:#fff!important}
+
+/* Right-aligned glowing welcome heading */
+.welcome-glow-line{width:min(1120px,92%);margin:22px auto 8px;text-align:right}
+.welcome-glow-line h1{display:inline-block;margin:0;font-size:clamp(23px,3.2vw,38px);font-weight:800;letter-spacing:.01em;background:linear-gradient(90deg,#7c3aed,#06b6d4,#f59e0b,#ec4899,#7c3aed);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:welcomeShine 4s linear infinite;filter:drop-shadow(0 0 5px rgba(99,102,241,.35))}
+@keyframes welcomeShine{to{background-position:250% center}}
+@media(max-width:760px){.welcome-glow-line{margin:15px auto 5px}.welcome-glow-line h1{font-size:clamp(20px,5vw,28px)}}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
 <body>
 <div class="top"><div class="wrap"><span>ब्रह्मपुरी–३, सर्लाही, नेपाल</span><span>व्यावसायिक परिचय · व्यक्तिगत पोर्टफोलियो</span></div></div>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home"><span class="mark">SM</span><span>सलिम मियाँ धोबी</span></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Day night mode बदल्नुहोस्">🌙 Night</button><button class="admin-trigger" id="adminOpen" type="button">Admin Login</button><a class="updates-top" href="#siteUpdates">✦ नयाँ अपडेट</a></div></header>
-<main id="home">
+<main id="home">\n<div class="welcome-glow-line"><h1>नमस्कार, म सलिम मियाँ धोबी</h1></div>
 <section id="quick-services" class="quick-services"><div class="wrap"><div class="sectionHead"><small>QUICK ACCESS</small><h2>मुख्य सेवा तथा लिंकहरू</h2><p>कुनै पनि भाग खोल्न तलका 3D बटनमा क्लिक गर्नुहोस्।</p></div><div class="quick-grid">
 <a class="quick-tile q-share" href="#sharemarket"><span class="check3d">✓</span><b>1. NEPAL SHARE MARKET</b></a>
 <a class="quick-tile q-gov" href="#government"><span class="check3d">✓</span><b>2. NEPAL GOVERNMENT SERVICES</b></a>
