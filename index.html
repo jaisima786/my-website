@@ -630,13 +630,21 @@ html body section#social-media .social-media-grid > a.social-card .social-copy s
 .welcome-glow-line h1{display:inline-block;margin:0;font-size:clamp(23px,3.2vw,38px);font-weight:800;letter-spacing:.01em;background:linear-gradient(90deg,#7c3aed,#06b6d4,#f59e0b,#ec4899,#7c3aed);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;paint-order:normal;animation:welcomeShine 4s linear infinite;filter:drop-shadow(0 0 5px rgba(99,102,241,.4))}
 @keyframes welcomeShine{to{background-position:250% center}}
 @media(max-width:760px){.welcome-glow-line{margin:15px auto 5px}.welcome-glow-line h1{font-size:clamp(20px,5vw,28px);-webkit-text-stroke:0}}
+
+/* Smooth moving portfolio information ticker */
+.profile-ticker{width:100%;overflow:hidden;white-space:nowrap;margin:16px 0 18px;padding:11px 0;background:linear-gradient(90deg,#243b80,#5b4acb,#087e8b);color:#fff;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25);box-shadow:0 5px 14px rgba(30,45,100,.18)}
+.profile-ticker-track{display:inline-flex;align-items:center;min-width:max-content;animation:profileTickerMove 34s linear infinite}
+.profile-ticker-track span{display:inline-block;padding:0 34px;font-size:15px;font-weight:700;letter-spacing:.02em}
+.profile-ticker:hover .profile-ticker-track{animation-play-state:paused}
+@keyframes profileTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.profile-ticker-track{animation:none;white-space:normal}.profile-ticker{white-space:normal}}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
 <body>
 <div class="top"><div class="wrap"><span>ब्रह्मपुरी–३, सर्लाही, नेपाल</span><span>व्यावसायिक परिचय · व्यक्तिगत पोर्टफोलियो</span></div></div>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home"><span class="mark">SM</span><span>सलिम मियाँ धोबी</span></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Day night mode बदल्नुहोस्">🌙 Night</button><button class="admin-trigger" id="adminOpen" type="button">Admin Login</button><a class="updates-top" href="#siteUpdates">✦ नयाँ अपडेट</a></div></header>
-<main id="home"><div class="welcome-glow-line"><h1>नमस्कार, म सलिम मियाँ धोबी</h1></div>
+<main id="home"><div class="profile-ticker" aria-label="वेबसाइट परिचय र नयाँ अपडेट"><div class="profile-ticker-track"><span>ब्रह्मपुरी–३, सर्लाही, नेपाल　 •　 व्यावसायिक परिचय　 •　 व्यक्तिगत पोर्टफोलियो　 •　 नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span><span aria-hidden="true">ब्रह्मपुरी–३, सर्लाही, नेपाल　 •　 व्यावसायिक परिचय　 •　 व्यक्तिगत पोर्टफोलियो　 •　 नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span></div></div>
 <section id="quick-services" class="quick-services"><div class="wrap"><div class="sectionHead"><small>QUICK ACCESS</small><h2>मुख्य सेवा तथा लिंकहरू</h2><p>कुनै पनि भाग खोल्न तलका 3D बटनमा क्लिक गर्नुहोस्।</p></div><div class="quick-grid">
 <a class="quick-tile q-share" href="#sharemarket"><span class="check3d">✓</span><b>1. NEPAL SHARE MARKET</b></a>
 <a class="quick-tile q-gov" href="#government"><span class="check3d">✓</span><b>2. NEPAL GOVERNMENT SERVICES</b></a>
