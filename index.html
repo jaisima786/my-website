@@ -45,11 +45,34 @@ body{background:linear-gradient(135deg,#f4f6ff 0%,#f0faff 48%,#fff7ed 100%);colo
 .foot{background:#202e59;color:#d6defb}
 @media(max-width:760px){.links{background:#fff;color:#293657;border-color:#dfe5f3}}
 
+
+/* Day / Night mode */
+.theme-toggle{border:1px solid #c9cdea;background:#fff;color:#34416a;border-radius:999px;padding:9px 13px;font:600 14px 'Hind',sans-serif;cursor:pointer;white-space:nowrap}
+body.dark{--ink:#f1efff;--muted:#c2c0d5;--paper:#111629;--white:#202944;--line:#3a4566;background:#111629;color:#f1efff}
+body.dark .top{background:#111a35;color:#e7eaff}
+body.dark .nav{background:#171f38ed;border-color:#3a4566}
+body.dark .links{color:#f1efff}
+body.dark .menu{color:#fff;border-color:#536080}
+body.dark .hero{background:radial-gradient(circle at 85% 18%,#514078 0,transparent 30%),radial-gradient(circle at 8% 88%,#263c68 0,transparent 35%),linear-gradient(120deg,#182341,#28203c);color:#f1efff}
+body.dark .hero p,body.dark .sectionHead p,body.dark .profile p,body.dark .panel p,body.dark .item p,body.dark .stat span,body.dark .skill span{color:#c2c0d5}
+body.dark .profile,body.dark .stat,body.dark .panel,body.dark .item,body.dark .skill,body.dark .lang span{background:#202944;color:#f1efff;border-color:#3a4566;box-shadow:0 12px 32px #05091655}
+body.dark .tag{background:#3c3563;color:#f6df9e}
+body.dark .avatar{background:#37345f;color:#f5c451}
+body.dark #experience,body.dark #skills{background:#171f38!important}
+body.dark #newspapers{background:#202039!important}
+body.dark #government{background:#242039!important}
+body.dark .secondary{background:#252d49;color:#f6d98a;border-color:#6c69aa}
+body.dark .contact{background:linear-gradient(115deg,#111a35,#302653 55%,#174b56)}
+body.dark .contactCard{background:#ffffff12;border-color:#65739c}
+body.dark .foot{background:#090e1d;color:#c5cbe0}
+body.dark .theme-toggle{background:#303a5c;color:#ffe49a;border-color:#6876a0}
+@media(max-width:760px){body.dark .links{background:#171f38;color:#f1efff;border-color:#3a4566}}
+
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>ब्रह्मपुरी–३, सर्लाही, नेपाल</span><span>व्यावसायिक परिचय · व्यक्तिगत पोर्टफोलियो</span></div></div>
-<header class="nav"><div class="wrap navin"><a class="brand" href="#home"><span class="mark">SM</span><span>सलिम मियाँ धोबी</span></a><button class="menu" aria-label="मेनु खोल्नुहोस्" onclick="document.querySelector('.links').classList.toggle('open')">☰</button><nav class="links"><a href="#about">परिचय</a><a href="#experience">अनुभव</a><a href="#education">शिक्षा</a><a href="#government">सरकारी लिंक</a><a href="#newspapers">समाचारपत्र</a><a href="#skills">सीप</a><a href="#contact">सम्पर्क</a></nav></div></header>
+<header class="nav"><div class="wrap navin"><a class="brand" href="#home"><span class="mark">SM</span><span>सलिम मियाँ धोबी</span></a><button class="menu" aria-label="मेनु खोल्नुहोस्" onclick="document.querySelector('.links').classList.toggle('open')">☰</button><button class="theme-toggle" id="themeToggle" type="button" aria-label="Day night mode बदल्नुहोस्">🌙 Night</button><nav class="links"><a href="#about">परिचय</a><a href="#experience">अनुभव</a><a href="#education">शिक्षा</a><a href="#government">सरकारी लिंक</a><a href="#newspapers">समाचारपत्र</a><a href="#skills">सीप</a><a href="#contact">सम्पर्क</a></nav></div></header>
 <main id="home">
 <section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">स्वागत छ · मेरो व्यक्तिगत वेबसाइट</div><h1>नमस्कार, म <span style="color:var(--brand)">सलिम मियाँ धोबी</span></h1><p>शिक्षण, विद्यालय प्रशासन, लेखा तथा तथ्याङ्क सङ्कलनमा व्यावहारिक अनुभव भएको मेहनती र नतिजामुखी युवा। नयाँ अवसर र निरन्तर सिकाइका लागि तयार।</p><div class="actions"><a class="btn primary" href="#contact">मसँग सम्पर्क गर्नुहोस्</a><a class="btn secondary" href="#experience">मेरो अनुभव हेर्नुहोस्</a></div><div class="stats"><div class="stat"><strong>४ वर्ष</strong><span>शिक्षण अनुभव</span></div><div class="stat"><strong>८ महिना</strong><span>प्रशासन तथा लेखा</span></div><div class="stat"><strong>३ महिना</strong><span>तथ्याङ्क सङ्कलन</span></div></div></div><aside class="profile"><div class="avatar" role="img" aria-label="आफ्नो फोटो पछि यहाँ राख्नुहोस्" style="width:100%;height:235px;margin:0 auto 16px;border-radius:18px;background:linear-gradient(135deg,rgba(9,18,48,.35),rgba(9,18,48,.15)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85') center/cover no-repeat;display:grid;place-items:end center;padding:14px;color:#fff;font-size:14px;font-weight:600;text-shadow:0 2px 8px #000">आफ्नो फोटो पछि यहाँ राख्नुहोस्</div><h2>सलिम मियाँ धोबी</h2><p>ब्रह्मपुरी–३, सर्लाही, नेपाल</p><div class="tags"><span class="tag">B.B.S.</span><span class="tag">DCA</span><span class="tag">लेखा</span><span class="tag">शिक्षण</span></div></aside></div></section>
 <section id="about"><div class="wrap"><div class="sectionHead"><small>ABOUT ME</small><h2>मेरो परिचय</h2><p>मेरो पृष्ठभूमि, रुचि र व्यावसायिक लक्ष्य</p></div><div class="aboutGrid"><div class="panel"><h3>म को हुँ?</h3><p>म सलिम मियाँ धोबी, सर्लाहीको ब्रह्मपुरी–३ निवासी एक मेहनती, जिज्ञासु र नतिजामुखी युवा हुँ। त्रिभुवन विश्वविद्यालयबाट बी.बी.एस. पूरा गरेको छु। शिक्षण, विद्यालय प्रशासन, लेखा र तथ्याङ्क सङ्कलनमा काम गरेको अनुभवलाई उपयोग गर्दै आफ्नो सीप अझ विकास गर्न चाहन्छु।</p></div><div class="panel"><h3>मेरो व्यावसायिक लक्ष्य</h3><p>खाडी क्षेत्रलगायत उपयुक्त कार्यक्षेत्रमा प्रशासन, लेखा वा शिक्षणसम्बन्धी अवसर प्राप्त गरी जिम्मेवारीपूर्वक काम गर्ने, संस्थाको लक्ष्यमा योगदान दिने र निरन्तर सिक्दै अघि बढ्ने मेरो लक्ष्य हो।</p></div></div></div></section>
@@ -83,5 +106,13 @@ body{background:linear-gradient(135deg,#f4f6ff 0%,#f0faff 48%,#fff7ed 100%);colo
 <section id="skills" style="background:#eef3ef"><div class="wrap"><div class="sectionHead"><small>SKILLS</small><h2>प्रमुख सीपहरू</h2><p>काममा प्रयोग गर्न सकिने व्यावहारिक क्षमता</p></div><div class="skillgrid"><div class="skill">MS Office<span>Word, Excel तथा PowerPoint</span></div><div class="skill">Tally / लेखा<span>आर्थिक अभिलेख र लेखा प्रविष्टि</span></div><div class="skill">Photoshop<span>आधारभूत फोटो सम्पादन</span></div><div class="skill">डाटा इन्ट्री<span>तथ्याङ्क सङ्कलन र व्यवस्थापन</span></div><div class="skill">द्विभाषिक टाइपिङ<span>नेपाली तथा अङ्ग्रेजी</span></div><div class="skill">क्यासियर तथा टोली नेतृत्व<span>समन्वय र जिम्मेवारी व्यवस्थापन</span></div></div><div class="sectionHead" style="margin:35px 0 14px"><h2 style="font-size:24px">भाषा</h2></div><div class="lang"><span>नेपाली</span><span>अङ्ग्रेजी</span><span>हिन्दी</span><span>मैथिली</span><span>बज्जिका</span></div></div></section>
 <section class="contact" id="contact"><div class="wrap"><div class="sectionHead"><small style="color:#a9d5c1">GET IN TOUCH</small><h2>सम्पर्क गर्नुहोस्</h2><p>रोजगारी, सहकार्य वा अन्य व्यावसायिक अवसरका लागि सम्पर्क गर्न सक्नुहुन्छ।</p></div><div class="contactGrid"><a class="contactCard" href="tel:+9779808601667"><small>फोन / WhatsApp</small><strong>+977 980-8601667</strong></a><a class="contactCard" href="https://www.facebook.com/md.salim1424" target="_blank" rel="noopener"><small>Facebook</small><strong>facebook.com/md.salim1424 ↗</strong></a><a class="contactCard" href="https://www.youtube.com/@Funny3515Short" target="_blank" rel="noopener"><small>YouTube</small><strong>@Funny3515Short ↗</strong></a><a class="contactCard" href="https://www.tiktok.com/explore?lang=en" target="_blank" rel="noopener"><small>TikTok</small><strong>TikTok Explore ↗</strong></a><div class="contactCard"><small>ठेगाना</small><strong>ब्रह्मपुरी–३, सर्लाही, नेपाल</strong></div></div><div class="actions"><a class="btn primary" href="https://wa.me/9779808601667" target="_blank" rel="noopener">WhatsApp मा सन्देश पठाउनुहोस्</a></div></div></section>
 </main><footer class="foot">© <span id="year"></span> सलिम मियाँ धोबी · सबै अधिकार सुरक्षित</footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));</script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
+const themeToggle=document.getElementById('themeToggle');
+function setTheme(mode){document.body.classList.toggle('dark',mode==='dark');themeToggle.textContent=mode==='dark'?'☀️ Day':'🌙 Night';try{localStorage.setItem('salim-theme',mode)}catch(e){}}
+let savedTheme='light';try{savedTheme=localStorage.getItem('salim-theme')||'light'}catch(e){}
+setTheme(savedTheme);
+themeToggle.addEventListener('click',()=>setTheme(document.body.classList.contains('dark')?'light':'dark'));
+</script>
 </body></html>
