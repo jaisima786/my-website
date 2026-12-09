@@ -191,6 +191,17 @@ body.dark #newspapers> .wrap>p,body.dark #sharemarket> .wrap>p{background:#fffff
 @media(max-width:760px){.payment-wallet-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.payment-wallet-grid .payment-wallet-card{padding:7px 3px;font-size:11px}.payment-wallet-grid .payment-wallet-card>span[role="img"]{width:42px!important;height:42px!important;min-width:42px;min-height:42px;font-size:10px!important;border-radius:8px!important}.payment-wallet-grid .payment-wallet-card>span:not([role="img"]){font-size:9px}}
 
 
+/* Nepal News & Media: compact colorful 3D cards matching AI Tools */
+#newsLinks{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#newsLinks .skill{min-width:0;min-height:0;padding:10px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;border:1px solid rgba(255,255,255,.65);border-radius:14px;color:#fff;font-size:13px;line-height:1.25;font-weight:800;overflow-wrap:anywhere;background:linear-gradient(145deg,#3c9bdc,#15518c);box-shadow:0 6px 0 #103d6c,0 10px 16px rgba(20,55,90,.25),inset 0 2px 5px rgba(255,255,255,.35);transition:transform .18s,box-shadow .18s}
+#newsLinks .skill:nth-child(4n+2){background:linear-gradient(145deg,#e76c78,#9e2446);box-shadow:0 6px 0 #751a35,0 10px 16px rgba(100,20,45,.24),inset 0 2px 5px rgba(255,255,255,.35)}
+#newsLinks .skill:nth-child(4n+3){background:linear-gradient(145deg,#27b99a,#08745f);box-shadow:0 6px 0 #075744,0 10px 16px rgba(0,80,60,.24),inset 0 2px 5px rgba(255,255,255,.35)}
+#newsLinks .skill:nth-child(4n){background:linear-gradient(145deg,#9a78e8,#51339d);box-shadow:0 6px 0 #392276,0 10px 16px rgba(50,30,100,.24),inset 0 2px 5px rgba(255,255,255,.35)}
+#newsLinks .market-logo{width:32px;height:32px;object-fit:contain;margin:0 auto 3px;border-radius:9px;background:#fff;padding:3px;box-shadow:0 3px 7px rgba(0,0,0,.22)}
+#newsLinks .skill span{display:block;color:rgba(255,255,255,.93);font-size:10px;font-weight:500}
+#newsLinks .skill:hover{transform:translateY(-3px)}
+@media(max-width:760px){#newsLinks{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#newsLinks .skill{padding:7px 4px;font-size:10px;border-radius:10px}#newsLinks .market-logo{width:28px;height:28px}#newsLinks .skill span{font-size:9px}}
+
 /* Use real service logos rather than text-based mock logos */
 .payment-wallet-grid .wallet-official-logo{width:1.5in;height:1.5in;max-width:100%;object-fit:contain;display:block;background:#fff;border-radius:12px;padding:8px;box-sizing:border-box;box-shadow:0 4px 9px rgba(0,0,0,.2)}
 @media(max-width:760px){.payment-wallet-grid .wallet-official-logo{width:42px;height:42px;min-width:42px;min-height:42px;padding:4px;border-radius:8px}}
