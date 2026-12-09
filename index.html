@@ -435,6 +435,39 @@ html body #payment-wallets .payment-wallet-grid > a.payment-wallet-card>span:not
  html body #payment-wallets .payment-wallet-grid{grid-template-columns:repeat(2,2in)!important;gap:9px!important;overflow-x:auto!important}
 }
 
+
+/* Nepal Share Market cards: match AI Tools card sizing */
+#marketLinks{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+#marketLinks .skill{
+  min-width:0!important;
+  min-height:0!important;
+  padding:10px 7px!important;
+  font-size:14px!important;
+  line-height:1.25!important;
+  text-align:center!important;
+}
+#marketLinks .market-logo{
+  width:32px!important;
+  height:32px!important;
+  margin:0 auto 6px!important;
+  object-fit:contain!important;
+}
+#marketLinks .skill span{
+  display:block!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+}
+@media(max-width:760px){
+  #marketLinks{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+  #marketLinks .skill{padding:7px 4px!important;font-size:11px!important}
+  #marketLinks .skill span{font-size:10px!important}
+  #marketLinks .market-logo{width:28px!important;height:28px!important}
+}
+
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
