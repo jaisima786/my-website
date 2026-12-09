@@ -161,6 +161,12 @@ body.dark #newspapers> .wrap>p,body.dark #sharemarket> .wrap>p{background:#fffff
 .payment-wallet-grid{grid-template-columns:1fr!important;gap:10px;max-width:520px;margin-left:auto;margin-right:auto}
 .payment-wallet-card{min-height:0;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .payment-wallet-card>span[role="img"]{width:1.5in!important;height:1.5in!important;min-width:1.5in;min-height:1.5in;max-width:100%;}
+
+/* Keep AI tool cards compact and arrange all four in one horizontal row */
+.ai-tools-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ai-tools-grid .skill{min-width:0;padding:10px;font-size:14px;line-height:1.25;min-height:0}
+.ai-tools-grid .market-logo{width:32px;height:32px;margin:0 auto 6px}
+@media(max-width:760px){.ai-tools-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ai-tools-grid .skill{padding:7px 4px;font-size:11px}.ai-tools-grid .skill span{font-size:10px}}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
