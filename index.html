@@ -696,6 +696,16 @@ html body #social-media .social-copy strong{display:none!important}
 .brand .mark.brand-photo{display:block;width:48px;height:48px;min-width:48px;object-fit:cover;object-position:center 24%;border-radius:13px;border:1px solid #ffffff88;box-shadow:0 3px 9px #25345a33;background:transparent}
 @media(max-width:480px){.brand .mark.brand-photo{width:42px;height:42px;min-width:42px}}
 
+.gallery-photo{cursor:zoom-in}
+.gallery-lightbox{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.94)}
+.gallery-lightbox.open{display:flex}
+.gallery-lightbox img{display:block;max-width:94vw;max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 12px 45px #0009}
+.gallery-lightbox-close,.gallery-lightbox-nav{position:absolute;border:1px solid #ffffff55;background:#171923dd;color:#fff;border-radius:50%;width:46px;height:46px;font-size:27px;display:grid;place-items:center;cursor:pointer}
+.gallery-lightbox-close{top:18px;right:18px}
+.gallery-lightbox-nav{top:50%;transform:translateY(-50%)}
+.gallery-lightbox-prev{left:18px}.gallery-lightbox-next{right:18px}
+.gallery-lightbox-caption{position:absolute;bottom:14px;left:60px;right:60px;text-align:center;color:#fff;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:600px){.gallery-lightbox{padding:12px}.gallery-lightbox img{max-width:96vw;max-height:82vh}.gallery-lightbox-close{top:10px;right:10px}.gallery-lightbox-prev{left:8px}.gallery-lightbox-next{right:8px}}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
@@ -774,6 +784,7 @@ html body #social-media .social-copy strong{display:none!important}
 <a class="contactCard social-card tiktok-social" href="https://www.tiktok.com/@Funny3515Short" target="_blank" rel="noopener noreferrer"><span class="social-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M29 5h7c.5 5 3 8 8 9v7c-4 0-8-2-11-5v16c0 8-6 12-13 12S8 39 8 32s5-12 13-12h2v7h-2c-3 0-6 2-6 5s2 5 5 5 6-1 6-6V5z" fill="currentColor"/></svg></span><span class="social-copy"><small>TikTok</small><strong>मेरो प्रोफाइल खोल्नुहोस् ↗</strong></span></a><a class="contactCard social-card instagram-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><span class="social-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="35" cy="13" r="2.5" fill="currentColor"/></svg></span><span class="social-copy"><small>Instagram</small><strong>Instagram खोल्नुहोस् ↗</strong></span></a>
 <a class="contactCard social-card x-social" href="https://x.com/?lang=en" target="_blank" rel="noopener noreferrer"><span class="social-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 7h8l24 34h-8L8 7zm1 34 13-15m5-7L39 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><span class="social-copy"><small>X</small><strong>X खोल्नुहोस् ↗</strong></span></a></div></div></section>
 
+<div id="galleryLightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="फोटो पूर्ण स्क्रीनमा" onclick="if(event.target===this)closeGalleryLightbox()"><button class="gallery-lightbox-close" type="button" aria-label="बन्द गर्नुहोस्" onclick="closeGalleryLightbox()">×</button><button class="gallery-lightbox-nav gallery-lightbox-prev" type="button" aria-label="अघिल्लो फोटो" onclick="changeGalleryPhoto(-1)">‹</button><img id="galleryLightboxImage" alt="पूर्ण आकारको फोटो"><button class="gallery-lightbox-nav gallery-lightbox-next" type="button" aria-label="अर्को फोटो" onclick="changeGalleryPhoto(1)">›</button><div id="galleryLightboxCaption" class="gallery-lightbox-caption"></div></div>
 <section id="gallery"><div class="wrap"><div class="sectionHead"><small>PHOTO GALLERY</small><h2>📸 मेरो फोटो ग्यालरी</h2><p>फोटोहरू हेर्नुहोस्।</p></div><div id="publicGallery" class="gallery-grid"><p class="gallery-empty">अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।</p></div></div></section>
 
 <section id="television"><div class="wrap"><div class="sectionHead"><small>LIVE TELEVISION</small><h2>📺 Television TV Links</h2><p>लाइभ टिभी हेर्न तलका लिंक खोल्नुहोस्।</p></div><div class="skillgrid" id="televisionLinks">
@@ -919,20 +930,31 @@ document.getElementById('profilePhotoUpload').addEventListener('click',async()=>
 });
 const galleryBucket='gallery';
 const galleryStatus=document.getElementById('galleryStatus');
+let galleryPhotoItems=[],galleryPhotoIndex=0;
+function openGalleryLightbox(index){
+ if(!galleryPhotoItems.length)return;galleryPhotoIndex=(index+galleryPhotoItems.length)%galleryPhotoItems.length;
+ const p=galleryPhotoItems[galleryPhotoIndex];document.getElementById('galleryLightboxImage').src=p.url;
+ document.getElementById('galleryLightboxImage').alt=p.name;document.getElementById('galleryLightboxCaption').textContent=(galleryPhotoIndex+1)+' / '+galleryPhotoItems.length+' • '+p.name;
+ document.getElementById('galleryLightbox').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeGalleryLightbox(){document.getElementById('galleryLightbox').classList.remove('open');document.getElementById('galleryLightboxImage').src='';document.body.style.overflow=''}
+function changeGalleryPhoto(step){openGalleryLightbox(galleryPhotoIndex+step)}
+document.addEventListener('keydown',e=>{if(!document.getElementById('galleryLightbox')?.classList.contains('open'))return;if(e.key==='Escape')closeGalleryLightbox();if(e.key==='ArrowRight')changeGalleryPhoto(1);if(e.key==='ArrowLeft')changeGalleryPhoto(-1)});
 async function loadGallery(){
  const grid=document.getElementById('publicGallery');if(!grid)return;
  const {data,error}=await supabase.storage.from(galleryBucket).list('',{limit:1000,sortBy:{column:'created_at',order:'desc'}});
- grid.innerHTML='';
+ grid.innerHTML='';galleryPhotoItems=[];
  if(error){grid.innerHTML='<p class="gallery-empty">ग्यालरी लोड हुन सकेन।</p>';return}
  const photos=(data||[]).filter(x=>x.id && /\.(jpe?g|png|webp|gif)$/i.test(x.name));
  if(!photos.length){grid.innerHTML='<p class="gallery-empty">अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।</p>';return}
- for(const p of photos){
-  const url=supabase.storage.from(galleryBucket).getPublicUrl(p.name).data.publicUrl;
+ galleryPhotoItems=photos.map(p=>({name:p.name,url:supabase.storage.from(galleryBucket).getPublicUrl(p.name).data.publicUrl}));
+ galleryPhotoItems.forEach((p,index)=>{
   const card=document.createElement('div');card.className='gallery-photo-card';
-  const img=document.createElement('img');img.className='gallery-photo';img.src=url;img.alt=p.name;img.loading='lazy';
+  const img=document.createElement('img');img.className='gallery-photo';img.src=p.url;img.alt=p.name;img.loading='lazy';img.title='पूर्ण स्क्रीनमा हेर्न क्लिक गर्नुहोस्';
+  img.addEventListener('click',()=>openGalleryLightbox(index));
   const name=document.createElement('div');name.className='gallery-photo-name';name.textContent=p.name;
   card.append(img,name);grid.append(card);
- }
+ });
 }
 async function loadAdminGallery(){
  const host=document.getElementById('adminGallery');if(!host)return;host.innerHTML='';
