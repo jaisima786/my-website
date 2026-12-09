@@ -674,6 +674,13 @@ body.dark .site-global-search-results a:hover{background:#35415f}
 .quick-profile-details .education-line{font-size:11px;white-space:normal;text-align:center;letter-spacing:-.2px;margin-top:5px}
 .quick-profile-details .education-line strong,.quick-profile-details .degree-full{display:block}
 .quick-profile-details .degree-full{font-size:11px;font-weight:800;color:#2457b8;margin-top:2px}
+/* Show the three profile details as separate labeled lines */
+.quick-profile-details .address-line strong,.quick-profile-details .address-value,
+.quick-profile-details p:nth-of-type(2) strong,.quick-profile-details p:nth-of-type(2) a,
+.quick-profile-details .education-line strong,.quick-profile-details .degree-full{display:inline;margin:0}
+.quick-profile-details .address-line,.quick-profile-details .education-line{white-space:normal}
+.quick-profile-details p:nth-of-type(2){display:flex;flex-direction:row;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
+
 
 .quick-main{min-width:0}
 .quick-main .sectionHead{margin-top:2px}
