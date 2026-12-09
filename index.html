@@ -672,6 +672,13 @@ html body #social-media .social-copy strong{display:none!important}
   .quick-main .quick-grid .quick-tile b{font-size:11px}
 }
 
+/* Search bar for published website updates */
+.updates-search-wrap{display:flex;align-items:center;gap:10px;width:min(100%,620px);margin:0 0 16px;padding:9px 12px;border:1px solid #cbd5f5;border-radius:14px;background:linear-gradient(145deg,#fff,#eef2ff);box-shadow:0 4px 0 #6572a522,0 8px 18px #26345b12}
+.updates-search-wrap>span{font-size:19px}
+.updates-search-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#24304b;font:inherit;font-size:15px}
+.updates-search-wrap button{border:0;border-radius:8px;padding:6px 10px;background:#e4e9ff;color:#394b91;font-weight:700;cursor:pointer}
+.updates-search-status{margin:0 0 12px;color:var(--muted);font-size:14px}
+@media(max-width:560px){.updates-search-wrap{width:100%;padding:8px 10px}.updates-search-wrap input{font-size:14px}}
 /* Use the same original profile photo in the header brand mark */
 .brand .mark.brand-photo{display:block;width:48px;height:48px;min-width:48px;object-fit:cover;object-position:center 24%;border-radius:13px;border:1px solid #ffffff88;box-shadow:0 3px 9px #25345a33;background:transparent}
 @media(max-width:480px){.brand .mark.brand-photo{width:42px;height:42px;min-width:42px}}
@@ -805,7 +812,7 @@ html body #social-media .social-copy strong{display:none!important}
   <div class="admin-status" id="adminMessage" aria-live="polite"></div>
  </div>
 </div>
-<section id="siteUpdates" style="display:none"><div class="wrap"><div class="sectionHead"><small>WEBSITE UPDATES</small><h2>नयाँ अपडेटहरू</h2><p>वेबसाइटमा प्रकाशित जानकारी</p></div><div id="publicUpdates" class="timeline"></div></div></section>
+<section id="siteUpdates" style="display:none"><div class="wrap"><div class="sectionHead"><small>WEBSITE UPDATES</small><h2>नयाँ अपडेटहरू</h2><p>वेबसाइटमा प्रकाशित जानकारी</p></div><div class="updates-search-wrap"><span aria-hidden="true">🔎</span><input id="updatesSearch" type="search" placeholder="अपडेट खोज्नुहोस्..." aria-label="नयाँ अपडेट खोज्नुहोस्"><button id="clearUpdatesSearch" type="button" aria-label="खोज हटाउनुहोस्">✕</button></div><p id="updatesSearchStatus" class="updates-search-status" aria-live="polite"></p><div id="publicUpdates" class="timeline"></div></div></section>
 <footer class="foot">© <span id="year"></span> सलिम मियाँ धोबी · सबै अधिकार सुरक्षित</footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
@@ -858,6 +865,16 @@ document.getElementById('adminSignIn').addEventListener('click',async()=>{msg.te
 document.getElementById('adminSignOut').addEventListener('click',async()=>{await supabase.auth.signOut();showSession(false);status.textContent='लगआउट भयो'});
 document.getElementById('postSave').addEventListener('click',async()=>{const title=document.getElementById('postTitle').value.trim(),body=document.getElementById('postBody').value.trim();if(!title||!body){status.textContent='शीर्षक र विवरण दुवै लेख्नुहोस्।';return}let q;if(editingId)q=supabase.from('site_updates').update({title,body}).eq('id',editingId);else q=supabase.from('site_updates').insert({title,body});const {error}=await q;if(error){status.textContent=error.message;return}editingId=null;document.getElementById('postTitle').value='';document.getElementById('postBody').value='';document.getElementById('postSave').textContent='अपडेट प्रकाशित गर्नुहोस्';status.textContent='सुरक्षित भयो।';loadPosts()});
 supabase.auth.onAuthStateChange((_event,session)=>showSession(!!session));
+const updatesSearch=document.getElementById('updatesSearch'),clearUpdatesSearch=document.getElementById('clearUpdatesSearch'),updatesSearchStatus=document.getElementById('updatesSearchStatus');
+function filterPublicUpdates(){
+ const q=(updatesSearch?.value||'').trim().toLocaleLowerCase();
+ const cards=[...document.querySelectorAll('#publicUpdates .item')];
+ let shown=0;
+ cards.forEach(card=>{const match=card.textContent.toLocaleLowerCase().includes(q);card.hidden=!match;if(match)shown++});
+ if(updatesSearchStatus)updatesSearchStatus.textContent=q?(shown?shown+' वटा अपडेट भेटिए।':'कुनै अपडेट भेटिएन।'):'';
+}
+updatesSearch?.addEventListener('input',filterPublicUpdates);
+clearUpdatesSearch?.addEventListener('click',()=>{updatesSearch.value='';filterPublicUpdates();updatesSearch.focus()});
 loadPublic();
 loadLinks();
 async function loadPublic(){const {data,error}=await supabase.from('site_updates').select('id,title,body,created_at').order('created_at',{ascending:false});const pub=document.getElementById('publicUpdates'),section=document.getElementById('siteUpdates');section.style.display='block';pub.innerHTML='';if(error||!data?.length){const empty=document.createElement('p');empty.className='update-empty';empty.textContent='अहिलेसम्म कुनै नयाँ अपडेट प्रकाशित गरिएको छैन।';pub.append(empty);return}for(const p of data){const el=document.createElement('article');el.className='item';const dot=document.createElement('span');dot.className='dot';const wrap=document.createElement('div');const h=document.createElement('h3');h.textContent=p.title;const b=document.createElement('p');b.textContent=p.body;wrap.append(h,b);el.append(dot,wrap);pub.append(el)}}
