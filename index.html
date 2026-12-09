@@ -690,6 +690,18 @@ body.dark .site-global-search-results a:hover{background:#35415f}
 .quick-profile-details .mobile-line{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start!important;gap:4px;flex-wrap:wrap;text-align:left!important}
 .quick-profile-details .mobile-line strong,.quick-profile-details .mobile-line a{display:inline!important;margin:0!important}
 
+/* Force all profile information rows to the same left edge */
+.quick-profile .quick-profile-details p.address-line,
+.quick-profile .quick-profile-details p.education-line,
+.quick-profile .quick-profile-details p.mobile-line{display:block!important;float:none!important;width:100%!important;text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important;margin:4px 0!important;padding:0!important}
+.quick-profile .quick-profile-details p.education-line strong,
+.quick-profile .quick-profile-details p.education-line .degree-full,
+.quick-profile .quick-profile-details p.address-line strong,
+.quick-profile .quick-profile-details p.address-line .address-value,
+.quick-profile .quick-profile-details p.mobile-line strong,
+.quick-profile .quick-profile-details p.mobile-line a{display:inline!important;margin:0!important}
+
+
 
 
 .quick-main{min-width:0}
