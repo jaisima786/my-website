@@ -655,6 +655,23 @@ html body #social-media .social-copy strong{display:none!important}
 }
 
 
+/* Balanced 3D shortcut layout: equal-width buttons on desktop and mobile */
+.quick-main .quick-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;justify-content:stretch;gap:13px!important}
+.quick-main .quick-grid .quick-tile{width:100%;max-width:none;min-height:76px;padding:12px 13px;display:flex;align-items:center;justify-content:flex-start;gap:9px;text-align:left;box-sizing:border-box}
+.quick-main .quick-grid .quick-tile .check3d{flex:0 0 29px;width:29px;height:29px}
+.quick-main .quick-grid .quick-tile b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:760px){
+  .quick-main .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px!important}
+  .quick-main .quick-grid .quick-tile{min-height:72px;padding:10px 11px}
+  .quick-main .quick-grid .quick-tile b{font-size:12px}
+}
+@media(max-width:360px){
+  .quick-main .quick-grid{gap:8px!important}
+  .quick-main .quick-grid .quick-tile{padding:9px 8px;gap:7px;min-height:68px}
+  .quick-main .quick-grid .quick-tile .check3d{flex-basis:25px;width:25px;height:25px;font-size:17px}
+  .quick-main .quick-grid .quick-tile b{font-size:11px}
+}
+
 /* Use the same original profile photo in the header brand mark */
 .brand .mark.brand-photo{display:block;width:48px;height:48px;min-width:48px;object-fit:cover;object-position:center 24%;border-radius:13px;border:1px solid #ffffff88;box-shadow:0 3px 9px #25345a33;background:transparent}
 @media(max-width:480px){.brand .mark.brand-photo{width:42px;height:42px;min-width:42px}}
