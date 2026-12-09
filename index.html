@@ -575,6 +575,31 @@ html body #social-media .social-logo{margin:0!important;padding:0!important;line
 html body #social-media .social-copy{margin:0!important;padding:0!important;gap:0!important;line-height:1!important}
 html body #social-media .social-copy small{margin:0!important;padding:0!important;line-height:1!important}
 
+
+/* Strong visible correction: pull platform labels closer to icons */
+html body section#social-media .social-media-grid > a.social-card{
+  display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:center!important;
+  gap:0!important;padding:5px!important;
+}
+html body section#social-media .social-media-grid > a.social-card .social-logo{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:28px!important;height:24px!important;min-height:24px!important;
+  margin:0!important;padding:0!important;flex:0 0 24px!important;
+}
+html body section#social-media .social-media-grid > a.social-card .social-logo svg{
+  display:block!important;width:28px!important;height:28px!important;
+}
+html body section#social-media .social-media-grid > a.social-card .social-copy{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  margin-top:-7px!important;padding:0!important;gap:0!important;
+  line-height:1!important;
+}
+html body section#social-media .social-media-grid > a.social-card .social-copy small{
+  display:block!important;margin:0!important;padding:0!important;
+  line-height:1!important;font-size:13px!important;
+}
+
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
