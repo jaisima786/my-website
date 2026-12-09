@@ -636,7 +636,7 @@ html body #social-media .social-copy strong{display:none!important}
 .quick-main{grid-column:1;grid-row:1}
 .quick-profile{grid-column:2;grid-row:1}
 .quick-profile{box-sizing:border-box;width:2.55in;padding:12px;border-radius:18px;background:linear-gradient(145deg,#ffffff,#e8edff);border:1px solid #cfd8f3;box-shadow:0 8px 0 #7b86ad55,0 14px 24px #26345b22,inset 0 2px 6px #fff;display:flex;flex-direction:column;align-items:center;text-align:left}
-.quick-profile-photo{display:block;width:2in;height:2.5in;object-fit:cover;object-position:center top;border-radius:12px;border:2px solid #fff;box-shadow:0 5px 12px #18244744}
+.quick-profile-photo{display:block;width:2in;height:2.5in;object-fit:cover;object-position:center 18%;border-radius:12px;border:2px solid #fff;box-shadow:0 5px 12px #18244744}
 .quick-profile-details{width:2in;margin-top:10px;color:#25304a}
 .quick-profile-details h3{font-size:16px;line-height:1.25;text-align:center;margin:0 0 8px;color:#4d45b5}
 .quick-profile-details p{font-size:11px;line-height:1.45;margin:5px 0;overflow-wrap:anywhere}
@@ -693,7 +693,7 @@ html body #social-media .social-copy strong{display:none!important}
 @media(max-width:760px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-gallery-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){.gallery-grid{gap:8px}.admin-gallery-list{grid-template-columns:1fr}}
 /* Use the same original profile photo in the header brand mark */
-.brand .mark.brand-photo{display:block;width:48px;height:48px;min-width:48px;object-fit:cover;object-position:center 24%;border-radius:13px;border:1px solid #ffffff88;box-shadow:0 3px 9px #25345a33;background:transparent}
+.brand .mark.brand-photo{display:block;width:48px;height:48px;min-width:48px;object-fit:cover;object-position:center 28%;border-radius:13px;border:1px solid #ffffff88;box-shadow:0 3px 9px #25345a33;background:transparent}
 @media(max-width:480px){.brand .mark.brand-photo{width:42px;height:42px;min-width:42px}}
 
 .gallery-photo{cursor:zoom-in}
@@ -830,9 +830,9 @@ html body #social-media .social-copy strong{display:none!important}
    <div class="admin-row profile-admin">
     <h3>👤 नाम के साथ दिखने वाली प्रोफाइल फोटो बदलें</h3>
     <p>यह फोटो ऊपर “सलिम मियाँ धोबी” वाले बॉक्स और प्रोफाइल फोटो दोनों में दिखेगी।</p>
-    <label for="profilePhotoFile">नई प्रोफाइल फोटो चुनें</label>
+    <label for="profilePhotoFile">नई प्रोफाइल फोटो चुनें (ऊपर छोटी और दाईं बड़ी—दोनों जगह बदलेगी)</label>
     <input id="profilePhotoFile" type="file" accept="image/jpeg,image/png,image/webp">
-    <div class="admin-actions"><button id="profilePhotoUpload" type="button">प्रोफाइल फोटो अपलोड करें</button></div>
+    <div class="admin-actions"><button id="profilePhotoUpload" type="button">दोनों जगह फोटो लगाएँ</button></div>
     <div class="admin-status" id="profilePhotoStatus" aria-live="polite"></div>
    </div>
    <div class="admin-row gallery-admin">
