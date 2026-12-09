@@ -679,6 +679,7 @@ html body #social-media .social-copy strong{display:none!important}
 .updates-search-wrap button{border:0;border-radius:8px;padding:6px 10px;background:#e4e9ff;color:#394b91;font-weight:700;cursor:pointer}
 .updates-search-status{margin:0 0 12px;color:var(--muted);font-size:14px}
 @media(max-width:560px){.updates-search-wrap{width:100%;padding:8px 10px}.updates-search-wrap input{font-size:14px}}
+.profile-admin input[type=file]{display:block;width:100%;padding:12px;border:1px dashed #aab6e2;border-radius:10px;background:#f7f8ff}
 /* Responsive photo gallery and admin uploader */
 .gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .gallery-photo-card{overflow:hidden;border-radius:15px;background:linear-gradient(145deg,#fff,#e9edff);border:1px solid #d7def3;box-shadow:0 5px 0 #56628b22,0 9px 18px #26345b12}
@@ -815,6 +816,14 @@ html body #social-media .social-copy strong{display:none!important}
     <div class="admin-status" id="linkStatus" aria-live="polite"></div>
     <div id="adminLinks"></div>
    </div>
+   <div class="admin-row profile-admin">
+    <h3>👤 नाम के साथ दिखने वाली प्रोफाइल फोटो बदलें</h3>
+    <p>यह फोटो ऊपर “सलिम मियाँ धोबी” वाले बॉक्स और प्रोफाइल फोटो दोनों में दिखेगी।</p>
+    <label for="profilePhotoFile">नई प्रोफाइल फोटो चुनें</label>
+    <input id="profilePhotoFile" type="file" accept="image/jpeg,image/png,image/webp">
+    <div class="admin-actions"><button id="profilePhotoUpload" type="button">प्रोफाइल फोटो अपलोड करें</button></div>
+    <div class="admin-status" id="profilePhotoStatus" aria-live="polite"></div>
+   </div>
    <div class="admin-row gallery-admin">
     <h3>📸 Gallery मा फोटो अपलोड गर्नुहोस्</h3>
     <p>एकै पटक धेरै फोटो छान्न सक्नुहुन्छ। JPG, PNG, WEBP वा GIF (प्रत्येक फोटो बढीमा 10 MB)।</p>
@@ -886,6 +895,28 @@ document.getElementById('adminSignIn').addEventListener('click',async()=>{msg.te
 document.getElementById('adminSignOut').addEventListener('click',async()=>{await supabase.auth.signOut();showSession(false);status.textContent='लगआउट भयो'});
 document.getElementById('postSave').addEventListener('click',async()=>{const title=document.getElementById('postTitle').value.trim(),body=document.getElementById('postBody').value.trim();if(!title||!body){status.textContent='शीर्षक र विवरण दुवै लेख्नुहोस्।';return}let q;if(editingId)q=supabase.from('site_updates').update({title,body}).eq('id',editingId);else q=supabase.from('site_updates').insert({title,body});const {error}=await q;if(error){status.textContent=error.message;return}editingId=null;document.getElementById('postTitle').value='';document.getElementById('postBody').value='';document.getElementById('postSave').textContent='अपडेट प्रकाशित गर्नुहोस्';status.textContent='सुरक्षित भयो।';loadPosts()});
 supabase.auth.onAuthStateChange((_event,session)=>showSession(!!session));
+async function loadProfilePhoto(){
+ const {data,error}=await supabase.storage.from('gallery').list('profile',{limit:20,sortBy:{column:'created_at',order:'desc'}});
+ if(error)return;
+ const latest=(data||[]).filter(x=>x.id && /\.(jpe?g|png|webp)$/i.test(x.name))[0];
+ if(!latest)return;
+ const url=supabase.storage.from('gallery').getPublicUrl('profile/'+latest.name).data.publicUrl+'?v='+encodeURIComponent(latest.updated_at||latest.created_at||latest.name);
+ document.querySelectorAll('.brand-photo,.quick-profile-photo').forEach(img=>img.src=url);
+}
+document.getElementById('profilePhotoUpload').addEventListener('click',async()=>{
+ const input=document.getElementById('profilePhotoFile'),file=input.files&&input.files[0],status=document.getElementById('profilePhotoStatus'),button=document.getElementById('profilePhotoUpload');
+ if(!file){status.textContent='पहिले फोटो छान्नुहोस्।';return}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024){status.textContent='JPG, PNG वा WEBP फोटो छान्नुहोस् (अधिकतम 10 MB)।';return}
+ button.disabled=true;status.textContent='फोटो अपलोड हुँदैछ...';
+ const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+ const path='profile/profile-'+Date.now()+'.'+ext;
+ const {error}=await supabase.storage.from('gallery').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+ if(error){status.textContent='अपलोड भएन: '+error.message;button.disabled=false;return}
+ const {data:oldFiles}=await supabase.storage.from('gallery').list('profile',{limit:100});
+ const old=(oldFiles||[]).filter(x=>x.id && x.name!==path.split('/').pop()).map(x=>'profile/'+x.name);
+ if(old.length)await supabase.storage.from('gallery').remove(old);
+ input.value='';status.textContent='प्रोफाइल फोटो सफलतापूर्वक बदलियो।';button.disabled=false;await loadProfilePhoto();
+});
 const galleryBucket='gallery';
 const galleryStatus=document.getElementById('galleryStatus');
 async function loadGallery(){
@@ -934,6 +965,7 @@ document.getElementById('galleryUpload').addEventListener('click',async()=>{
  }
  input.value='';galleryStatus.textContent=uploaded+' वटा फोटो सफलतापूर्वक अपलोड भए।';button.disabled=false;
  await loadAdminGallery();await loadGallery();
+loadProfilePhoto();
 });
 const updatesSearch=document.getElementById('updatesSearch'),clearUpdatesSearch=document.getElementById('clearUpdatesSearch'),updatesSearchStatus=document.getElementById('updatesSearchStatus');
 function filterPublicUpdates(){
