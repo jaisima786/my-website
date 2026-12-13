@@ -948,6 +948,9 @@ html body #publicGallery>.media-photo>img{
   grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;
  }
 }
+
+/* Full-screen photo viewer must appear above the ++ archive window */
+#galleryLightbox{z-index:10090!important}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
@@ -1372,7 +1375,10 @@ function openMediaArchive(type='photo'){
 function createMediaCard(item,type,index,inArchive){
  const card=document.createElement('div');card.className='media-card media-'+type;
  if(type==='photo'){
-  const img=document.createElement('img');img.src=item.url;img.alt=item.name;img.loading='lazy';img.addEventListener('click',()=>openGalleryLightbox(index));card.append(img);
+  const img=document.createElement('img');img.src=item.url;img.alt=item.name;img.loading='lazy';img.addEventListener('click',()=>{
+   if(inArchive){galleryPhotoItems=publicMedia.photos.slice();}
+   openGalleryLightbox(index);
+  });card.append(img);
   const name=document.createElement('div');name.className='media-card-name';name.textContent=visibleUploadName(item.name);card.append(name);
  }else if(type==='video'){
   const video=document.createElement('video');video.src=item.url;video.controls=true;video.preload='metadata';video.playsInline=true;card.append(video);
