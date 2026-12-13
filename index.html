@@ -751,9 +751,16 @@ body.dark .site-global-search-results a:hover{background:#35415f}
 .gallery-photo-name{padding:7px 10px;font-size:12px;color:#53617d;overflow-wrap:anywhere}
 .gallery-admin input[type=file]{display:block;width:100%;padding:12px;border:1px dashed #aab6e2;border-radius:10px;background:#f7f8ff}
 .admin-gallery-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
-.admin-gallery-item{min-width:0;padding:7px;border:1px solid #dce2f4;border-radius:10px}
-.admin-gallery-item img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px}
-.admin-gallery-item button{margin-top:5px;width:100%}
+/* Keep only the website-link list scrollable inside its section */
+#adminLinks{max-height:260px;overflow-y:auto;overscroll-behavior:contain;padding:2px 7px 2px 2px;border-radius:10px}
+#adminLinks::-webkit-scrollbar{width:8px}
+#adminLinks::-webkit-scrollbar-thumb{background:#aab6d8;border-radius:8px}
+.admin-gallery-item{position:relative;min-width:0;padding:7px;border:1px solid #dce2f4;border-radius:10px;overflow:hidden}
+.admin-gallery-item img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px}
+.admin-gallery-item button{position:absolute;top:12px;right:12px;margin:0;width:auto;padding:8px 12px!important;background:#dc2626!important;color:#fff!important;border:1px solid #fff!important;border-radius:9px!important;box-shadow:0 3px 10px #0006;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s ease,transform .16s ease,visibility .16s ease;z-index:2}
+.admin-gallery-item:hover button,.admin-gallery-item:focus-within button{opacity:1;visibility:visible;transform:translateY(0)}
+@media(hover:none){.admin-gallery-item button{opacity:1;visibility:visible;transform:none}}
+
 @media(max-width:760px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-gallery-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){.gallery-grid{gap:8px}.admin-gallery-list{grid-template-columns:1fr}}
 /* Use the same original profile photo in the header brand mark */
@@ -979,7 +986,7 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
    <div class="admin-row">
     <h3>नयाँ वेबसाइट लिंक थप्नुहोस्</h3>
     <label for="linkCategory">कुन भागमा देखाउने?</label>
-    <select id="linkCategory" size="10" aria-label="वेबसाइटको १० वटा भागमध्ये छान्नुहोस्"><option value="sharemarket">1. Share Market</option><option value="government">2. Nepal Government Services</option><option value="payment">3. Digital Payment Services</option><option value="ai">4. AI Tools</option><option value="newspapers">5. Nepal News &amp; Media</option><option value="social">6. Social Media</option><option value="education">7. Education Notes</option><option value="gallery">8. Gallery</option><option value="television">9. Television</option><option value="importantfiles">10. Important File</option></select>
+    <select id="linkCategory" size="5" aria-label="वेबसाइटको १० वटा भागमध्ये छान्नुहोस्"><option value="sharemarket">1. Share Market</option><option value="government">2. Nepal Government Services</option><option value="payment">3. Digital Payment Services</option><option value="ai">4. AI Tools</option><option value="newspapers">5. Nepal News &amp; Media</option><option value="social">6. Social Media</option><option value="education">7. Education Notes</option><option value="gallery">8. Gallery</option><option value="television">9. Television</option><option value="importantfiles">10. Important File</option></select>
     <label for="linkTitle">लिंकको नाम</label><input id="linkTitle" maxlength="120" placeholder="उदाहरण: मेरो नयाँ वेबसाइट">
     <label for="linkUrl">वेबसाइट URL</label><input id="linkUrl" type="url" maxlength="1000" placeholder="https://example.com">
     <label for="linkDescription">छोटो विवरण</label><input id="linkDescription" maxlength="240" placeholder="यो वेबसाइटमा के सेवा छ?">
