@@ -916,6 +916,17 @@ html body #publicGallery{
 html body #publicGallery>.media-photo>img{
   border:1px solid #fff!important;
 }
+
+/* Put the more-photos control on top of photo 12, not in a new row */
+#publicGallery>.media-photo-more-wrap{position:relative!important}
+#publicGallery .media-photo-more-wrap>.media-more-card{
+ position:absolute!important;inset:0!important;width:100%!important;height:2.5in!important;min-height:0!important;
+ border:0!important;border-radius:0!important;background:rgba(0,0,0,.58)!important;color:#fff!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+}
+#publicGallery .media-photo-more-wrap>.media-more-card strong{font-size:46px!important}
+#publicGallery .media-photo-more-wrap>.media-more-card span{font-size:18px!important}
+#publicGallery .media-photo-more-wrap>.media-more-card small{font-size:12px!important}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
@@ -1358,7 +1369,13 @@ function renderMediaPreview(host,items,type){
  const limit=12;
  items.slice(0,limit).forEach((item,index)=>host.append(createMediaCard(item,type,index,false)));
  if(items.length>limit){
-  const more=document.createElement('button');more.type='button';more.className='media-more-card';more.innerHTML='<strong>++</strong><span>+'+(items.length-limit)+' थप</span><small>सबै सामग्री हेर्नुहोस्</small>';more.addEventListener('click',openMediaArchive);host.append(more);
+  const more=document.createElement('button');more.type='button';more.className='media-more-card';
+  more.innerHTML='<strong>+</strong><span>+'+(items.length-limit)+' थप</span><small>सबै फोटो हेर्नुहोस्</small>';
+  more.addEventListener('click',openMediaArchive);
+  if(type==='photo'){
+   const lastPhoto=host.lastElementChild;
+   if(lastPhoto){lastPhoto.classList.add('media-photo-more-wrap');lastPhoto.append(more);}
+  }else{host.append(more);}
  }
 }
 async function loadGallery(){
