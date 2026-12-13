@@ -1675,11 +1675,11 @@ async function loadGallery(){
  grid.innerHTML='';galleryPhotoItems=[];publicMedia.photos=[];
  if(error){grid.innerHTML='<p class="gallery-empty">ग्यालरी लोड हुन सकेन।</p>';return}
  const photos=(data||[]).filter(x=>x.id && /\.(jpe?g|png|webp|gif)$/i.test(x.name));
- if(!photos.length){grid.innerHTML='<p class="gallery-empty">अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।</p>';return}
  galleryPhotoItems=photos.map(p=>({name:p.name,url:supabase.storage.from(galleryBucket).getPublicUrl(p.name).data.publicUrl}));
  const {data:drivePhotos}=await supabase.from('google_drive_files').select('id,name,created_at').eq('category','photos').order('created_at',{ascending:false});
  for(const p of (drivePhotos||[]))galleryPhotoItems.push({name:p.name,url:'https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w1200',drive:true,id:p.id});
  publicMedia.photos=galleryPhotoItems;
+ if(!galleryPhotoItems.length){grid.innerHTML='<p class="gallery-empty">अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।</p>';return}
  renderMediaPreview(grid,galleryPhotoItems,'photo');
 }
 async function loadPublicFiles(bucket,hostId,kind){
