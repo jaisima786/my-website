@@ -751,6 +751,22 @@ body.dark .site-global-search-results a:hover{background:#35415f}
 .gallery-photo-name{padding:7px 10px;font-size:12px;color:#53617d;overflow-wrap:anywhere}
 .gallery-admin input[type=file]{display:block;width:100%;padding:12px;border:1px dashed #aab6e2;border-radius:10px;background:#f7f8ff}
 .admin-gallery-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+/* Tiny previews directly below each admin upload control */
+.admin-gallery-list{display:flex!important;flex-wrap:wrap;gap:7px!important;max-height:190px;overflow-y:auto;padding:5px!important}
+.admin-gallery-item{width:76px!important;height:76px!important;padding:3px!important;position:relative}
+.admin-gallery-item img{width:68px!important;height:68px!important;aspect-ratio:1!important;object-fit:cover;border-radius:6px}
+.admin-gallery-item button{position:absolute;top:3px;right:3px;width:22px!important;height:22px;padding:0!important;margin:0!important;border-radius:50%!important;font-size:11px!important;opacity:0;visibility:hidden;background:#dc2626!important;color:white!important}
+.admin-gallery-item:hover button,.admin-gallery-item:focus-within button{opacity:1;visibility:visible}
+@media(hover:none){.admin-gallery-item button{opacity:1;visibility:visible}}
+.admin-mini-files{display:flex;flex-wrap:wrap;gap:7px;max-height:190px;overflow-y:auto;margin-top:10px;padding:4px}
+.admin-mini-file{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:76px;min-width:76px;padding:4px;border:1px solid #dce2f4;border-radius:8px;background:#f8f9ff}
+.admin-mini-preview{width:66px;height:54px;display:grid;place-items:center;overflow:hidden;border-radius:5px;background:#e9edfa}
+.admin-mini-preview video{width:100%;height:100%;object-fit:cover}
+.admin-mini-preview span{font-size:15px;font-weight:900;color:#d33b45}
+.admin-mini-name{display:block;width:100%;font-size:9px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-mini-file button.delete{position:absolute;top:2px;right:2px;width:19px;height:19px;padding:0;border-radius:50%;background:#dc2626;color:white;font-size:13px;line-height:19px;opacity:0;visibility:hidden}
+.admin-mini-file:hover button.delete,.admin-mini-file:focus-within button.delete{opacity:1;visibility:visible}
+@media(hover:none){.admin-mini-file button.delete{opacity:1;visibility:visible}}
 /* Keep only the website-link list scrollable inside its section */
 #adminLinks{max-height:260px;overflow-y:auto;overscroll-behavior:contain;padding:2px 7px 2px 2px;border-radius:10px}
 #adminLinks::-webkit-scrollbar{width:8px}
@@ -1189,11 +1205,17 @@ async function loadAdminStoredFiles(bucket,hostId,statusId,kind){
  const host=document.getElementById(hostId),status=document.getElementById(statusId);if(!host)return;host.innerHTML='';
  const {data,error}=await supabase.storage.from(bucket).list('',{limit:1000,sortBy:{column:'created_at',order:'desc'}});
  if(error){status.textContent='फाइल सूची लोड भएन: '+error.message;return}
+ host.classList.add('admin-mini-files');
  (data||[]).filter(x=>x.id).forEach(file=>{
-  const row=document.createElement('div');row.className='admin-row';const name=document.createElement('strong');name.textContent=(kind==='pdf'?'📄 ':'🎬 ')+file.name;
-  const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='हटाउनुहोस्';
+  const row=document.createElement('div');row.className='admin-mini-file';
+  const url=supabase.storage.from(bucket).getPublicUrl(file.name).data.publicUrl;
+  const preview=document.createElement('div');preview.className='admin-mini-preview';
+  if(kind==='video'){const vid=document.createElement('video');vid.src=url;vid.preload='metadata';vid.muted=true;vid.playsInline=true;preview.append(vid)}
+  else{const icon=document.createElement('span');icon.textContent='PDF';preview.append(icon)}
+  const name=document.createElement('span');name.className='admin-mini-name';name.textContent=file.name;name.title=file.name;
+  const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='×';del.title='हटाउनुहोस्';del.setAttribute('aria-label',file.name+' हटाउनुहोस्');
   del.addEventListener('click',async()=>{if(!confirm('यो फाइल हटाउने?'))return;const {error}=await supabase.storage.from(bucket).remove([file.name]);if(error){status.textContent='हटाउन सकिएन: '+error.message;return}status.textContent='फाइल हटाइयो।';await loadAdminStoredFiles(bucket,hostId,statusId,kind);await loadPublicFiles(bucket,kind==='pdf'?'publicPdfFiles':'publicVideoFiles',kind)});
-  row.append(name,del);host.append(row);
+  row.append(preview,name,del);host.append(row);
  });
 }
 async function uploadStoredFiles(inputId,bucket,statusId,buttonId,kind){
