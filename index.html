@@ -1456,3 +1456,15 @@ html body #publicGallery{
 html body #publicGallery>.media-photo{width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
 html body #publicGallery>.media-photo>img{display:block!important;width:100%!important;max-width:none!important;height:2.5in!important;margin:0!important;object-fit:cover}
 @media(max-width:600px){html body #publicGallery{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+
+
+/* Gallery photos: 2 x 2.5 inch with a visible border */
+html body #publicGallery>.media-photo>img{
+  width:2in!important;
+  max-width:100%!important;
+  height:2.5in!important;
+  box-sizing:border-box!important;
+  border:1px solid #333!important;
+  border-radius:0!important;
+  object-fit:cover!important;
+}
