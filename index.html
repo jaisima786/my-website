@@ -777,8 +777,12 @@ body.dark .site-global-search-results a:hover{background:#35415f}
 #topImportantLink .sectionHead small{font-size:9px;line-height:1.1}
 #topImportantLink .sectionHead h2{font-size:16px!important;line-height:1.2;margin:0!important}
 #topImportantLink .skillgrid{display:flex;gap:6px}
-#topImportantLink .skillgrid .skill{min-height:0!important;width:max-content;max-width:100%;padding:6px 11px!important;border:1px solid #ffffff88!important;border-radius:8px!important;font-size:11px!important;line-height:1.2;color:#fff!important;background:linear-gradient(145deg,#3979e8 0%,#2454b8 55%,#173b88 100%)!important;text-shadow:0 1px 1px #102c66;box-shadow:0 3px 0 #142f70,0 5px 10px #172f6338,inset 0 1px 0 #ffffff66!important;transition:transform .18s ease,box-shadow .18s ease}
-#topImportantLink .skillgrid .skill:hover{transform:translateY(-2px);box-shadow:0 5px 0 #142f70,0 8px 14px #172f6345,inset 0 1px 0 #ffffff77!important}
+#topImportantLink .skillgrid .skill{min-height:0!important;width:max-content;max-width:100%;padding:6px 11px!important;border:1px solid #ffffff88!important;border-radius:8px!important;font-size:11px!important;line-height:1.2;color:#fff!important;text-shadow:0 1px 1px #172033;box-shadow:0 3px 0 var(--link-shadow),0 5px 10px #172f6338,inset 0 1px 0 #ffffff66!important;transition:transform .18s ease,box-shadow .18s ease}
+#topImportantLink .skillgrid .skill:nth-child(1){background:linear-gradient(145deg,#48a6ff,#1762c4 58%,#10458e)!important;--link-shadow:#103c79}
+#topImportantLink .skillgrid .skill:nth-child(2){background:linear-gradient(145deg,#bd83ff,#8438c8 58%,#59228f)!important;--link-shadow:#4d1b7d}
+#topImportantLink .skillgrid .skill:nth-child(3){background:linear-gradient(145deg,#42d6a0,#15966d 58%,#08704f)!important;--link-shadow:#07583f}
+#topImportantLink .skillgrid .skill:nth-child(4){background:linear-gradient(145deg,#ffbd62,#e87920 58%,#ad4b0c)!important;--link-shadow:#873b0b}
+#topImportantLink .skillgrid .skill:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 5px 0 var(--link-shadow),0 8px 14px #172f6345,inset 0 1px 0 #ffffff77!important}
 #topImportantLink .skillgrid{flex-wrap:wrap}
 #topImportantLink .skillgrid .skill span{display:none!important}
 </style>
