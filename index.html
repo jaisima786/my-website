@@ -944,6 +944,39 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
 #topFollowBar svg{width:15px;height:15px;display:block}
 #topFollowBar .fb{background:#1877f2}#topFollowBar .yt{background:#f00000}#topFollowBar .tt{background:#111}#topFollowBar .wa{background:#20c878}
 @media(max-width:760px){.top .wrap{align-items:center;gap:7px}#topFollowBar{gap:6px}#topFollowBar a{width:24px;height:24px}#topFollowBar svg{width:13px;height:13px}#topFollowBar .follow-label{font-size:9px}}
+
+/* FINAL gallery override: five columns, 2 x 2.5 inch photos, visible border */
+html body #publicGallery{
+ display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ column-gap:0.3mm!important;
+ row-gap:0.3mm!important;
+ align-items:start!important;
+}
+html body #publicGallery>.media-photo{
+ width:2in!important;
+ max-width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+ padding:0!important;
+ box-sizing:border-box!important;
+}
+html body #publicGallery>.media-photo>img{
+ display:block!important;
+ width:2in!important;
+ max-width:100%!important;
+ height:2.5in!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+ border:1px solid #333!important;
+ border-radius:0!important;
+ object-fit:cover!important;
+}
+@media(max-width:600px){
+ html body #publicGallery{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ html body #publicGallery>.media-photo{width:100%!important}
+ html body #publicGallery>.media-photo>img{width:100%!important;height:2.5in!important}
+}
 </style>
 
 <main id="home"><div class="profile-ticker" aria-label="वेबसाइट परिचय र नयाँ अपडेट"><div class="profile-ticker-track"><span>नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span><span aria-hidden="true">नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span></div></div>
