@@ -1204,7 +1204,7 @@ async function loadPublicFiles(bucket,hostId,kind){
   const url=supabase.storage.from(bucket).getPublicUrl(file.name).data.publicUrl;
   const card=document.createElement('div');card.className='skill market-link';
   if(kind==='pdf'){
-   const title=document.createElement('b');title.textContent='📄 '+file.name;
+   const title=document.createElement('b');title.textContent='📄 '+visibleUploadName(file.name);
    const open=document.createElement('a');open.href=url;open.target='_blank';open.rel='noopener noreferrer';open.textContent='PDF खोल्नुहोस् ↗';open.style.display='block';open.style.marginTop='10px';open.style.color='#5555c9';open.style.fontWeight='700';
    const download=document.createElement('a');download.href=url;download.download=file.name;download.textContent='डाउनलोड गर्नुहोस् ↓';download.style.display='block';download.style.marginTop='5px';card.append(title,open,download);
   }else{
