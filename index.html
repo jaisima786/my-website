@@ -870,6 +870,23 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
 .menu-row-arrow{font-weight:900;color:#304a7d}
 .important-dropdown-panel a:hover{transform:translateY(-1px);filter:brightness(1.04)}
 @media(max-width:760px){.important-dropdown-panel{min-width:min(285px,calc(100vw - 80px))}}
+
+/* Public media: fixed 3-column previews and a combined ++ archive */
+#publicGallery,#publicPdfFiles,#publicVideoFiles{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px;align-items:start}
+.media-card{min-width:0;overflow:hidden;border:1px solid #d7def3;border-radius:13px;background:#fff;box-shadow:0 5px 15px #26345b12;padding:8px}
+.media-photo img{display:block;width:min(100%,2in);height:2.5in;object-fit:cover;margin:0 auto;border-radius:8px;cursor:zoom-in}
+.media-video video{display:block;width:100%;height:2in;object-fit:contain;background:#101522;border-radius:8px}
+.media-pdf-thumb{height:2in;display:grid;place-items:center;border-radius:8px;background:linear-gradient(145deg,#f2edff,#e5e9ff);color:#5752c7;font-size:34px;font-weight:900}
+.media-card-name{padding:7px 3px 2px;font-size:13px;line-height:1.3;overflow-wrap:anywhere;text-align:center}
+.media-card .public-file-actions{justify-content:center;padding:4px 0 2px}
+.media-more-card{min-height:2.5in;width:100%;border:2px dashed #7972d8;border-radius:14px;background:linear-gradient(145deg,#f0edff,#e5f7ff);color:#4d46b2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.media-more-card strong{font-size:42px;line-height:1}.media-more-card span{font-size:18px;font-weight:800}.media-more-card small{font-size:12px}
+.media-archive-modal{display:none;position:fixed;inset:0;z-index:10060;background:#101525eF;padding:18px;overflow:auto}
+.media-archive-modal.open{display:block}.media-archive-panel{max-width:1200px;min-height:90vh;margin:0 auto;padding:22px;border-radius:18px;background:#f5f6ff;color:#24304b}
+.media-archive-head{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #dce1f1;padding-bottom:15px}.media-archive-head small{color:#5954c5;font-weight:800}.media-archive-head h2{margin:2px 0;font-size:25px}.media-archive-head p{margin:0;color:#65718a}.media-archive-close{border:0;border-radius:10px;background:#514bc0;color:white;padding:10px 15px;font-weight:800;cursor:pointer;white-space:nowrap}
+.media-archive-group{padding:18px 0}.media-archive-group h3{margin:0 0 12px}.media-archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:600px){#publicGallery,#publicPdfFiles,#publicVideoFiles,.media-archive-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px}.media-card{padding:5px}.media-photo img{height:2.5in;width:100%}.media-video video,.media-pdf-thumb{height:1.55in}.media-card-name{font-size:11px}.media-archive-modal{padding:7px}.media-archive-panel{padding:12px}.media-archive-head h2{font-size:19px}.media-archive-close{padding:8px;font-size:12px}}
+
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
@@ -1189,46 +1206,81 @@ galleryLightbox?.querySelector('.gallery-lightbox-prev')?.addEventListener('clic
 galleryLightbox?.querySelector('.gallery-lightbox-next')?.addEventListener('click',()=>changeGalleryPhoto(1));
 galleryLightbox?.addEventListener('click',e=>{if(e.target===galleryLightbox)closeGalleryLightbox()});
 document.addEventListener('keydown',e=>{if(!galleryLightbox?.classList.contains('open'))return;if(e.key==='Escape')closeGalleryLightbox();if(e.key==='ArrowRight')changeGalleryPhoto(1);if(e.key==='ArrowLeft')changeGalleryPhoto(-1)});
+let publicMedia={photos:[],pdfs:[],videos:[]};
+function ensureMediaArchive(){
+ let modal=document.getElementById('mediaArchiveModal');if(modal)return modal;
+ modal=document.createElement('div');modal.id='mediaArchiveModal';modal.className='media-archive-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','सबै फोटो, फाइल र भिडियो');
+ modal.innerHTML='<div class="media-archive-panel"><div class="media-archive-head"><div><small>COMPLETE MEDIA LIBRARY</small><h2>📚 सबै फोटो, फाइल र भिडियो</h2><p id="mediaArchiveCounts"></p></div><button type="button" class="media-archive-close">× बन्द</button></div><div id="mediaArchiveContent"></div></div>';
+ document.body.append(modal);
+ modal.querySelector('.media-archive-close').addEventListener('click',closeMediaArchive);
+ modal.addEventListener('click',e=>{if(e.target===modal)closeMediaArchive()});
+ return modal;
+}
+function closeMediaArchive(){const m=document.getElementById('mediaArchiveModal');if(m)m.classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMediaArchive()});
+function openMediaArchive(){
+ const modal=ensureMediaArchive(),content=modal.querySelector('#mediaArchiveContent');
+ content.innerHTML='';
+ const counts=modal.querySelector('#mediaArchiveCounts');
+ counts.textContent=publicMedia.photos.length+' फोटो • '+publicMedia.pdfs.length+' PDF फाइल • '+publicMedia.videos.length+' भिडियो';
+ const addGroup=(heading,items,type)=>{
+  const section=document.createElement('section');section.className='media-archive-group';
+  const h=document.createElement('h3');h.textContent=heading+' ('+items.length+')';section.append(h);
+  const grid=document.createElement('div');grid.className='media-archive-grid '+(type==='photo'?'photo-grid':type==='video'?'video-grid':'pdf-grid');
+  items.forEach((item,index)=>grid.append(createMediaCard(item,type,index,true)));
+  if(!items.length){const p=document.createElement('p');p.textContent='अहिलेसम्म कुनै सामग्री छैन।';section.append(p)}
+  section.append(grid);content.append(section);
+ };
+ addGroup('📸 सबै फोटो',publicMedia.photos,'photo');
+ addGroup('📄 सबै PDF फाइल',publicMedia.pdfs,'pdf');
+ addGroup('🎬 सबै भिडियो',publicMedia.videos,'video');
+ modal.classList.add('open');document.body.style.overflow='hidden';
+}
+function createMediaCard(item,type,index,inArchive){
+ const card=document.createElement('div');card.className='media-card media-'+type;
+ if(type==='photo'){
+  const img=document.createElement('img');img.src=item.url;img.alt=item.name;img.loading='lazy';img.addEventListener('click',()=>openGalleryLightbox(index));card.append(img);
+  const name=document.createElement('div');name.className='media-card-name';name.textContent=visibleUploadName(item.name);card.append(name);
+ }else if(type==='video'){
+  const video=document.createElement('video');video.src=item.url;video.controls=true;video.preload='metadata';video.playsInline=true;card.append(video);
+  const name=document.createElement('div');name.className='media-card-name';name.textContent=visibleUploadName(item.name);card.append(name);
+ }else{
+  const thumb=document.createElement('div');thumb.className='media-pdf-thumb';thumb.textContent='PDF';card.append(thumb);
+  const name=document.createElement('div');name.className='media-card-name';name.textContent=visibleUploadName(item.name);card.append(name);
+  const actions=document.createElement('div');actions.className='public-file-actions';
+  const open=document.createElement('a');open.href=item.url;open.target='_blank';open.rel='noopener noreferrer';open.textContent='खोलें ↗';
+  const download=document.createElement('a');download.href=item.url;download.download=item.name;download.textContent='डाउनलोड ↓';
+  actions.append(open,download);card.append(actions);
+ }
+ return card;
+}
+function renderMediaPreview(host,items,type){
+ host.innerHTML='';const visible=items.slice(0,8);
+ visible.forEach((item,index)=>host.append(createMediaCard(item,type,index,false)));
+ if(items.length>8){
+  const more=document.createElement('button');more.type='button';more.className='media-more-card';more.innerHTML='<strong>++</strong><span>+'+(items.length-8)+' थप</span><small>सबै सामग्री हेर्नुहोस्</small>';more.addEventListener('click',openMediaArchive);host.append(more);
+ }
+}
 async function loadGallery(){
  const grid=document.getElementById('publicGallery');if(!grid)return;
  const {data,error}=await supabase.storage.from(galleryBucket).list('',{limit:1000,sortBy:{column:'created_at',order:'desc'}});
- grid.innerHTML='';galleryPhotoItems=[];
+ grid.innerHTML='';galleryPhotoItems=[];publicMedia.photos=[];
  if(error){grid.innerHTML='<p class="gallery-empty">ग्यालरी लोड हुन सकेन।</p>';return}
- const photos=(data||[]).filter(x=>x.id && /\.(jpe?g|png|webp|gif)$/i.test(x.name));
+ const photos=(data||[]).filter(x=>x.id && /\\.(jpe?g|png|webp|gif)$/i.test(x.name));
  if(!photos.length){grid.innerHTML='<p class="gallery-empty">अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।</p>';return}
  galleryPhotoItems=photos.map(p=>({name:p.name,url:supabase.storage.from(galleryBucket).getPublicUrl(p.name).data.publicUrl}));
- galleryPhotoItems.forEach((p,index)=>{
-  const card=document.createElement('div');card.className='gallery-photo-card';
-  const img=document.createElement('img');img.className='gallery-photo';img.src=p.url;img.alt=p.name;img.loading='lazy';img.title='पूर्ण स्क्रीनमा हेर्न क्लिक गर्नुहोस्';
-  img.addEventListener('click',()=>openGalleryLightbox(index));
-  const name=document.createElement('div');name.className='gallery-photo-name';name.textContent=p.name;
-  card.append(img,name);grid.append(card);
- });
+ publicMedia.photos=galleryPhotoItems;
+ renderMediaPreview(grid,galleryPhotoItems,'photo');
 }
 async function loadPublicFiles(bucket,hostId,kind){
  const host=document.getElementById(hostId);if(!host)return;host.innerHTML='';
  const {data,error}=await supabase.storage.from(bucket).list('',{limit:1000,sortBy:{column:'created_at',order:'desc'}});
  if(error){host.textContent='फाइल सूची लोड भएन।';return}
  const files=(data||[]).filter(x=>x.id);
- if(!files.length){host.textContent=kind==='pdf'?'अहिलेसम्म PDF फाइल छैन।':'अहिलेसम्म भिडियो छैन।';return}
- files.forEach(file=>{
-  const url=supabase.storage.from(bucket).getPublicUrl(file.name).data.publicUrl;
-  const card=document.createElement('div');card.className='skill market-link public-file-card';
-  const thumb=document.createElement('div');thumb.className='public-file-thumb';
-  if(kind==='pdf'){thumb.textContent='PDF'}
-  else{
-   const video=document.createElement('video');video.className='public-file-preview';video.src=url;video.preload='metadata';video.muted=true;video.playsInline=true;thumb.append(video);
-  }
-  const info=document.createElement('div');info.className='public-file-info';
-  const title=document.createElement('b');title.className='public-file-title';title.textContent=visibleUploadName(file.name);info.append(title);
-  if(kind==='pdf'){
-   const actions=document.createElement('div');actions.className='public-file-actions';
-   const open=document.createElement('a');open.href=url;open.target='_blank';open.rel='noopener noreferrer';open.textContent='खोलें ↗';
-   const download=document.createElement('a');download.href=url;download.download=file.name;download.textContent='डाउनलोड ↓';
-   actions.append(open,download);info.append(actions);
-  }
-  card.append(thumb,info);host.append(card);
- });
+ const items=files.map(file=>({name:file.name,url:supabase.storage.from(bucket).getPublicUrl(file.name).data.publicUrl}));
+ publicMedia[kind==='pdf'?'pdfs':'videos']=items;
+ if(!items.length){host.textContent=kind==='pdf'?'अहिलेसम्म PDF फाइल छैन।':'अहिलेसम्म भिडियो छैन।';return}
+ renderMediaPreview(host,items,kind);
 }
 function visibleUploadName(storageName){
   return storageName.replace(/^\d+-\d+-/,'').replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim() || storageName;
