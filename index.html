@@ -977,6 +977,41 @@ html body #publicGallery>.media-photo>img{
  html body #publicGallery>.media-photo{width:100%!important}
  html body #publicGallery>.media-photo>img{width:100%!important;height:2.5in!important}
 }
+
+/* FINAL gallery layout: six photos per row, no visible column gap */
+html body #publicGallery{
+ display:grid!important;
+ grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ column-gap:0!important;
+ row-gap:0.3mm!important;
+ justify-content:stretch!important;
+ align-items:start!important;
+}
+html body #publicGallery>.media-photo{
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ margin:0!important;
+ padding:0!important;
+ box-sizing:border-box!important;
+}
+html body #publicGallery>.media-photo>img{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ height:2.5in!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+ border:1px solid #333!important;
+ border-radius:0!important;
+ object-fit:cover!important;
+}
+@media(max-width:600px){
+ html body #publicGallery{grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:0!important}
+ html body #publicGallery>.media-photo,
+ html body #publicGallery>.media-photo>img{width:100%!important;max-width:none!important}
+ html body #publicGallery>.media-photo>img{height:2.5in!important}
+}
 </style>
 
 <main id="home"><div class="profile-ticker" aria-label="वेबसाइट परिचय र नयाँ अपडेट"><div class="profile-ticker-track"><span>नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span><span aria-hidden="true">नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span></div></div>
