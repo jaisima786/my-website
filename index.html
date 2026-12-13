@@ -1128,6 +1128,21 @@ html body #publicGallery>.media-photo>img{
  html body #publicGallery>.media-photo>img{width:100%!important;max-width:none!important}
  html body #publicGallery>.media-photo>img{height:2.5in!important}
 }
+
+/* Match photo gallery spacing to compact PDF cards and slightly reduce photo size */
+html body #publicGallery{
+  column-gap:8px!important;
+  row-gap:8px!important;
+  gap:8px!important;
+}
+html body #publicGallery>.media-photo>img{
+  height:2.3in!important;
+}
+@media(max-width:600px){
+  html body #publicGallery{column-gap:8px!important;row-gap:8px!important;gap:8px!important}
+  html body #publicGallery>.media-photo>img{height:2.3in!important}
+}
+
 </style>
 
 <main id="home"><div class="profile-ticker" aria-label="वेबसाइट परिचय र नयाँ अपडेट"><div class="profile-ticker-track"><span>नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span><span aria-hidden="true">नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span></div></div>
