@@ -1445,3 +1445,14 @@ document.addEventListener('click', function(event) {
 });
 </script>
 </body></html>
+
+/* Gallery: show five photos in each row on desktop and mobile */
+html body #publicGallery{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  column-gap:0.3mm!important;
+  row-gap:0.3mm!important;
+}
+html body #publicGallery>.media-photo{width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+html body #publicGallery>.media-photo>img{display:block!important;width:100%!important;max-width:none!important;height:2.5in!important;margin:0!important;object-fit:cover}
+@media(max-width:600px){html body #publicGallery{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
