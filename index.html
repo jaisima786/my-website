@@ -1268,7 +1268,7 @@ async function loadGallery(){
  const {data,error}=await supabase.storage.from(galleryBucket).list('',{limit:1000,sortBy:{column:'created_at',order:'desc'}});
  grid.innerHTML='';galleryPhotoItems=[];publicMedia.photos=[];
  if(error){grid.innerHTML='<p class="gallery-empty">ग्यालरी लोड हुन सकेन।</p>';return}
- const photos=(data||[]).filter(x=>x.id && /\\.(jpe?g|png|webp|gif)$/i.test(x.name));
+ const photos=(data||[]).filter(x=>x.id && /\.(jpe?g|png|webp|gif)$/i.test(x.name));
  if(!photos.length){grid.innerHTML='<p class="gallery-empty">अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।</p>';return}
  galleryPhotoItems=photos.map(p=>({name:p.name,url:supabase.storage.from(galleryBucket).getPublicUrl(p.name).data.publicUrl}));
  publicMedia.photos=galleryPhotoItems;
