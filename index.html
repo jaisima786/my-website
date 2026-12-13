@@ -1328,22 +1328,24 @@ function ensureMediaArchive(){
 }
 function closeMediaArchive(){const m=document.getElementById('mediaArchiveModal');if(m)m.classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMediaArchive()});
-function openMediaArchive(){
+function openMediaArchive(type='photo'){
  const modal=ensureMediaArchive(),content=modal.querySelector('#mediaArchiveContent');
  content.innerHTML='';
- const counts=modal.querySelector('#mediaArchiveCounts');
- counts.textContent=publicMedia.photos.length+' फोटो • '+publicMedia.pdfs.length+' PDF फाइल • '+publicMedia.videos.length+' भिडियो';
- const addGroup=(heading,items,type)=>{
-  const section=document.createElement('section');section.className='media-archive-group';
-  const h=document.createElement('h3');h.textContent=heading+' ('+items.length+')';section.append(h);
-  const grid=document.createElement('div');grid.className='media-archive-grid '+(type==='photo'?'photo-grid':type==='video'?'video-grid':'pdf-grid');
-  items.forEach((item,index)=>grid.append(createMediaCard(item,type,index,true)));
-  if(!items.length){const p=document.createElement('p');p.textContent='अहिलेसम्म कुनै सामग्री छैन।';section.append(p)}
-  section.append(grid);content.append(section);
+ const config={
+  photo:{heading:'📸 सबै फोटो',items:publicMedia.photos,type:'photo',title:'📸 सबै फोटो'},
+  video:{heading:'🎬 सबै भिडियो',items:publicMedia.videos,type:'video',title:'🎬 सबै भिडियो'},
+  pdf:{heading:'📄 सबै PDF फाइल',items:publicMedia.pdfs,type:'pdf',title:'📄 सबै PDF फाइल'}
  };
- addGroup('📸 सबै फोटो',publicMedia.photos,'photo');
- addGroup('📄 सबै PDF फाइल',publicMedia.pdfs,'pdf');
- addGroup('🎬 सबै भिडियो',publicMedia.videos,'video');
+ const selected=config[type]||config.photo;
+ modal.querySelector('.media-archive-head h2').textContent=selected.title;
+ modal.querySelector('.media-archive-head small').textContent='COMPLETE MEDIA LIBRARY';
+ modal.querySelector('.media-archive-head p').textContent=selected.items.length+' सामग्री';
+ const section=document.createElement('section');section.className='media-archive-group';
+ const h=document.createElement('h3');h.textContent=selected.heading+' ('+selected.items.length+')';section.append(h);
+ const grid=document.createElement('div');grid.className='media-archive-grid '+(type==='photo'?'photo-grid':type==='video'?'video-grid':'pdf-grid');
+ selected.items.forEach((item,index)=>grid.append(createMediaCard(item,selected.type,index,true)));
+ if(!selected.items.length){const p=document.createElement('p');p.textContent='अहिलेसम्म कुनै सामग्री छैन।';section.append(p)}
+ section.append(grid);content.append(section);
  modal.classList.add('open');document.body.style.overflow='hidden';
 }
 function createMediaCard(item,type,index,inArchive){
@@ -1370,8 +1372,8 @@ function renderMediaPreview(host,items,type){
  items.slice(0,limit).forEach((item,index)=>host.append(createMediaCard(item,type,index,false)));
  if(items.length>limit){
   const more=document.createElement('button');more.type='button';more.className='media-more-card';
-  more.innerHTML='<strong>+</strong><span>+'+(items.length-limit)+' थप</span><small>सबै फोटो हेर्नुहोस्</small>';
-  more.addEventListener('click',openMediaArchive);
+  more.innerHTML='<strong>+</strong><span>+'+(items.length-limit)+' थप</span><small>'+(type==='photo'?'सबै फोटो हेर्नुहोस्':type==='video'?'सबै भिडियो हेर्नुहोस्':'सबै PDF फाइल हेर्नुहोस्')+'</small>';
+  more.addEventListener('click',()=>openMediaArchive(type));
   if(type==='photo'){
    const lastPhoto=host.lastElementChild;
    if(lastPhoto){lastPhoto.classList.add('media-photo-more-wrap');lastPhoto.append(more);}
