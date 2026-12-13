@@ -1198,6 +1198,36 @@ html body #publicPdfFiles>.media-pdf .public-file-actions{
  font-size:11px!important;
 }
 
+
+/* PDF preview: 8 columns x 2 rows, with + overlay on item 16 */
+html body #publicPdfFiles{
+ display:grid!important;
+ grid-template-columns:repeat(8,minmax(0,1fr))!important;
+ gap:6px!important;
+ align-items:start!important;
+}
+html body #publicPdfFiles>.media-pdf{min-width:0!important;width:100%!important;padding:3px 4px!important}
+html body #publicPdfFiles>.media-pdf .media-card-name{
+ font-size:10px!important;line-height:1.15!important;overflow-wrap:anywhere!important;
+}
+html body #publicPdfFiles>.media-pdf .public-file-actions{gap:4px!important;font-size:10px!important;flex-wrap:wrap!important}
+html body #publicPdfFiles>.media-pdf-more-wrap{position:relative!important}
+html body #publicPdfFiles .media-pdf-more-wrap>.media-more-card{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;
+ margin:0!important;padding:3px!important;box-sizing:border-box!important;
+ border:0!important;border-radius:6px!important;background:rgba(0,0,0,.64)!important;color:#fff!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+}
+html body #publicPdfFiles .media-pdf-more-wrap>.media-more-card strong{font-size:25px!important}
+html body #publicPdfFiles .media-pdf-more-wrap>.media-more-card span{font-size:12px!important}
+html body #publicPdfFiles .media-pdf-more-wrap>.media-more-card small{font-size:9px!important}
+@media(max-width:600px){
+ html body #publicPdfFiles{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:3px!important}
+ html body #publicPdfFiles>.media-pdf{padding:2px!important}
+ html body #publicPdfFiles>.media-pdf .media-card-name,
+ html body #publicPdfFiles>.media-pdf .public-file-actions{font-size:8px!important}
+}
+
 </style>
 
 <main id="home"><div class="profile-ticker" aria-label="वेबसाइट परिचय र नयाँ अपडेट"><div class="profile-ticker-track"><span>नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span><span aria-hidden="true">नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span></div></div>
@@ -1538,7 +1568,7 @@ function createMediaCard(item,type,index,inArchive){
 function renderMediaPreview(host,items,type){
  host.innerHTML='';
  // Photos show 12 items (6 columns x 2 rows); PDF and video show 8 (4 columns x 2 rows).
- const limit=type==='photo'?12:8;
+ const limit=type==='photo'?12:type==='pdf'?16:8;
  items.slice(0,limit).forEach((item,index)=>host.append(createMediaCard(item,type,index,false)));
  if(items.length>limit){
   const more=document.createElement('button');more.type='button';more.className='media-more-card';
