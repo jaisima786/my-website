@@ -808,6 +808,13 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
 .main-nav-menu>.nav-menu-link:nth-child(3){background:linear-gradient(145deg,#65f0b0,#19b879 58%,#078454);box-shadow:0 4px 0 #06643f,0 7px 13px #087c5244,inset 0 1px 0 #ffffffb8}
 .main-nav-menu>.nav-dropdown:nth-child(4)>summary{background:linear-gradient(145deg,#e5a0ff,#a65bea 58%,#7035c4);box-shadow:0 4px 0 #56259c,0 7px 13px #6429a644,inset 0 1px 0 #ffffffb8}
 .nav-menu-link:hover,.nav-dropdown>summary:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 0 #52608b,0 10px 16px #26345b35,inset 0 1px 0 #ffffffcc}
+
+/* Government Services dropdown with neatly stacked rows */
+.government-dropdown-panel{min-width:285px;max-height:min(70vh,520px);overflow-y:auto}
+.government-dropdown-panel a{display:flex;align-items:center;min-height:36px;line-height:1.35;border-left:3px solid #2d78df;background:linear-gradient(90deg,#eef5ff,#fff);white-space:normal}
+.government-dropdown-panel a:nth-child(3n+2){border-left-color:#e89a28;background:linear-gradient(90deg,#fff5e8,#fff)}
+.government-dropdown-panel a:nth-child(3n){border-left-color:#1aa477;background:linear-gradient(90deg,#eafaf3,#fff)}
+@media(max-width:760px){.government-dropdown-panel{max-height:55vh;min-width:min(285px,calc(100vw - 80px))}}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
@@ -820,9 +827,23 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
 <a href="https://www.sharesansar.com/share-calculator" target="_blank" rel="noopener noreferrer">3. Share Calculator ↗</a>
 <a href="https://www.sharesansar.com/existing-issues" target="_blank" rel="noopener noreferrer">4. Existing Issues ↗</a>
 </div></details>
-<a class="nav-menu-link" href="#important-files">2. File</a>
-<a class="nav-menu-link" href="#gallery">3. Gallery</a>
-<details class="nav-dropdown"><summary>4. Other</summary><div class="nav-dropdown-panel">
+<details class="nav-dropdown government-nav-dropdown" id="governmentMenu"><summary>2. Government Services</summary><div class="nav-dropdown-panel government-dropdown-panel">
+<a href="https://ctevt.org.np/" target="_blank" rel="noopener noreferrer">1. CTEVT ↗</a>
+<a href="https://student.pampaseducation.com.np/dashboard/student/mobile" target="_blank" rel="noopener noreferrer">2. Pampas Education ↗</a>
+<a href="https://nepal.gov.np/" target="_blank" rel="noopener noreferrer">3. नेपाल सरकारको पोर्टल ↗</a>
+<a href="https://nepalpassport.gov.np/" target="_blank" rel="noopener noreferrer">4. राहदानी विभाग ↗</a>
+<a href="https://donidcr.gov.np/" target="_blank" rel="noopener noreferrer">5. राष्ट्रिय परिचयपत्र ↗</a>
+<a href="https://ird.gov.np/" target="_blank" rel="noopener noreferrer">6. आन्तरिक राजस्व विभाग ↗</a>
+<a href="https://edlvrs.madhesh.gov.np/edl/new-license" target="_blank" rel="noopener noreferrer">7. मधेश प्रदेश सवारी चालक अनुमतिपत्र सेवा ↗</a>
+<a href="https://psc.gov.np/" target="_blank" rel="noopener noreferrer">8. लोक सेवा आयोग ↗</a>
+<a href="https://license.tsc.gov.np/auth/home" target="_blank" rel="noopener noreferrer">9. शिक्षक सेवा आयोग (TSC) ↗</a>
+<a href="https://att.nepalconsular.gov.np/" target="_blank" rel="noopener noreferrer">10. कन्सुलर सेवा विभाग ↗</a>
+<a href="https://dofe.gov.np/" target="_blank" rel="noopener noreferrer">11. वैदेशिक रोजगार विभाग ↗</a>
+<a href="https://opcr.nepalpolice.gov.np/#/login" target="_blank" rel="noopener noreferrer">12. नेपाल प्रहरी OPCR ↗</a>
+</div></details>
+<a class="nav-menu-link" href="#important-files">3. File</a>
+<a class="nav-menu-link" href="#gallery">4. Gallery</a>
+<details class="nav-dropdown"><summary>5. Other</summary><div class="nav-dropdown-panel">
 <a href="#television">Television</a><a href="#education">Education Notes</a><a href="#newspapers">News &amp; Media</a><a href="#social-media">Social Media</a>
 </div></details></nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Day night mode बदल्नुहोस्">🌙 Night</button><button class="admin-trigger" id="adminOpen" type="button">Admin Login</button><a class="updates-top" href="#siteUpdates">✦ नयाँ अपडेट</a></div></header>
 <main id="home"><div class="profile-ticker" aria-label="वेबसाइट परिचय र नयाँ अपडेट"><div class="profile-ticker-track"><span>नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span><span aria-hidden="true">नयाँ अपडेटहरू: २०८३-०८-२३ गते मेरो वेबसाइट निःशुल्क तयार भयो | धन्यवाद</span></div></div>
@@ -839,7 +860,7 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
 </aside>
 <div class="quick-main"><div class="sectionHead"><small>QUICK ACCESS</small><h2>मुख्य सेवा तथा लिंकहरू</h2><p>कुनै पनि भाग खोल्न तलका 3D बटनमा क्लिक गर्नुहोस्।</p></div><div class="quick-grid">
 <a class="quick-tile q-share" href="#sharemarket"><span class="check3d">✓</span><b>1. NEPAL SHARE MARKET</b></a>
-<a class="quick-tile q-gov" href="#government"><span class="check3d">✓</span><b>2. NEPAL GOVERNMENT SERVICES</b></a>
+<a class="quick-tile q-gov" href="#governmentMenu"><span class="check3d">✓</span><b>2. NEPAL GOVERNMENT SERVICES</b></a>
 <a class="quick-tile q-pay" href="#payment-wallets"><span class="check3d">✓</span><b>3. DIGITAL PAYMENT SERVICES</b></a>
 <a class="quick-tile q-news" href="#ai-tools"><span class="check3d">✓</span><b>4. AI TOOLS</b></a>
 <a class="quick-tile q-social" href="#newspapers"><span class="check3d">✓</span><b>5. NEPAL NEWS &amp; MEDIA</b></a>
@@ -854,22 +875,7 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
 <a class="skill market-link" href="https://sharehubnepal.com/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=sharehubnepal.com&amp;sz=128" alt="ShareHub Nepal logo" loading="lazy" onerror="this.style.display='none'">ShareHub Nepal ↗<span>शेयर बजारसम्बन्धी जानकारी तथा सेवा</span></a>
 
 <a class="skill market-link" href="https://tms49.nepsetms.com.np/login" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=nepsetms.com.np&amp;sz=64" alt="NEPSE TMS logo">NEPSE TMS 49 ↗<span>अनलाइन शेयर कारोबार लगइन</span></a>
-<a class="skill market-link" href="https://auth.naasasecurities.com.np/realms/naasa/protocol/openid-connect/auth?client_id=blaze&amp;scope=openid%20email%20profile&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fx.naasasecurities.com.np%2Fapi%2Fauth%2Fcallback%2Fkeycloak&amp;state=P4Cw3pww_4ASVMcmJoaRfFAWh0OnfAZElKYU-qvWLqA&amp;code_challenge=_77Kh_d5KwGACZaEwLhcN40nZ72btvv-nv9I2lykOU8&amp;code_challenge_method=S256" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=naasasecurities.com.np&amp;sz=64" alt="Naasa Securities logo">Naasa Securities ↗<span>ब्रोकरको ग्राहक लगइन</span></a>
-<a class="skill market-link" href="https://www.sharesansar.com/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=sharesansar.com&amp;sz=64" alt="ShareSansar logo">ShareSansar ↗<span>शेयर बजार समाचार तथा तथ्याङ्क</span></a>
-<a class="skill market-link" href="https://meroshare.cdsc.com.np/#/login" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=cdsc.com.np&amp;sz=64" alt="MeroShare logo">MeroShare ↗<span>CDSC मेरोसेयर लगइन</span></a>
-<a class="skill market-link" href="https://ebook.nepsebajar.com/dashboard" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=nepsebajar.com&amp;sz=64" alt="NEPSE Bajar logo">NEPSE Bajar eBook ↗<span>ड्यासबोर्ड तथा बजारसम्बन्धी सेवा</span></a>
-</div><p style="color:var(--muted);font-size:13px;margin-top:18px">सुरक्षा सूचना: आफ्नो पासवर्ड, OTP वा कारोबारसम्बन्धी गोप्य विवरण अरूसँग साझा नगर्नुहोस्। यी बाह्य वेबसाइटका लिंक मात्र हुन्; कारोबार वा लगानीको सिफारिस होइनन्।</p></div></section><section id="government" style="background:#f7f5ef"><div class="wrap"><div class="sectionHead"><small>NEPAL GOVERNMENT SERVICES</small><h2>नेपाल सरकारका उपयोगी लिंकहरू</h2><p>नागरिक सेवा तथा सरकारी जानकारीका लागि आधिकारिक सरकारी पोर्टलहरू। लिंक खोल्दा सम्बन्धित सरकारी वेबसाइटमा पुग्नुहुनेछ।</p></div><div class="skillgrid" id="governmentLinks">
-<a class="skill market-link" href="https://ctevt.org.np/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=ctevt.org.np&amp;sz=64" alt="CTEVT logo">CTEVT ↗<span>प्राविधिक शिक्षा तथा व्यावसायिक तालिम परिषद्</span></a>
-<a class="skill market-link" href="https://student.pampaseducation.com.np/dashboard/student/mobile" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=pampaseducation.com.np&amp;sz=64" alt="Pampas Education logo">Pampas Education ↗<span>विद्यार्थी ड्यासबोर्ड तथा मोबाइल सेवा</span></a>
-
-<a class="skill market-link" href="https://nepal.gov.np/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=nepal.gov.np&amp;sz=64" alt="नेपाल सरकारको पोर्टल logo">नेपाल सरकारको पोर्टल ↗<span>सरकारी निकाय तथा सूचना</span></a>
-
-<a class="skill market-link" href="https://nepalpassport.gov.np/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=nepalpassport.gov.np&amp;sz=64" alt="राहदानी विभाग logo">राहदानी विभाग ↗<span>ई–पासपोर्टसम्बन्धी सेवा</span></a>
-<a class="skill market-link" href="https://donidcr.gov.np/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=donidcr.gov.np&amp;sz=64" alt="राष्ट्रिय परिचयपत्र logo">राष्ट्रिय परिचयपत्र ↗<span>राष्ट्रिय परिचयपत्र तथा पञ्जीकरण</span></a>
-<a class="skill market-link" href="https://ird.gov.np/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=ird.gov.np&amp;sz=64" alt="आन्तरिक राजस्व विभाग logo">आन्तरिक राजस्व विभाग ↗<span>PAN तथा करसम्बन्धी सेवा</span></a>
-<a class="skill market-link" href="https://edlvrs.madhesh.gov.np/edl/new-license" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=madhesh.gov.np&amp;sz=64" alt="मधेश प्रदेश सवारी चालक अनुमतिपत्र सेवा logo">मधेश प्रदेश सवारी चालक अनुमतिपत्र सेवा ↗<span>नयाँ सवारी चालक अनुमतिपत्र आवेदन</span></a>
-<a class="skill market-link" href="https://psc.gov.np/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=psc.gov.np&amp;sz=64" alt="लोक सेवा आयोग logo">लोक सेवा आयोग ↗<span>सरकारी रोजगारी तथा विज्ञापन</span></a>
-<a class="skill market-link" href="https://license.tsc.gov.np/auth/home" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=tsc.gov.np&amp;sz=64" alt="शिक्षक सेवा आयोग नेपाल सरकारको logo">शिक्षक सेवा आयोग (TSC) ↗<span>अध्यापन अनुमतिपत्र अनलाइन दरखास्त तथा लगइन</span></a>
+<a class="skill market-link" href="https://auth.naasasecurities.com.np/realms/naasa/protocol/openid-connect/auth?client_id=blaze&amp;scope=openid%20email%20profile&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fx.naasasecurities.com.n<div id="government" aria-hidden="true"></div>ll market-link" href="https://license.tsc.gov.np/auth/home" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=tsc.gov.np&amp;sz=64" alt="शिक्षक सेवा आयोग नेपाल सरकारको logo">शिक्षक सेवा आयोग (TSC) ↗<span>अध्यापन अनुमतिपत्र अनलाइन दरखास्त तथा लगइन</span></a>
 <a class="skill market-link" href="https://att.nepalconsular.gov.np/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=nepalconsular.gov.np&amp;sz=64" alt="नेपाल कन्सुलर सेवा logo">कन्सुलर सेवा विभाग ↗<span>कन्सुलर प्रमाणीकरण तथा अनलाइन सेवा</span></a>
 <a class="skill market-link" href="https://dofe.gov.np/" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=dofe.gov.np&amp;sz=64" alt="वैदेशिक रोजगार विभाग logo">वैदेशिक रोजगार विभाग ↗<span>वैदेशिक रोजगारीसम्बन्धी सूचना</span></a>
 <a class="skill market-link" href="https://opcr.nepalpolice.gov.np/#/login" target="_blank" rel="noopener noreferrer"><img class="market-logo" src="https://www.google.com/s2/favicons?domain=nepalpolice.gov.np&amp;sz=128" alt="नेपाल प्रहरी अनलाइन प्रहरी चारित्रिक प्रमाणपत्र लोगो" loading="lazy" onerror="this.style.display='none'">नेपाल प्रहरी OPCR ↗<span>अनलाइन प्रहरी चारित्रिक प्रमाणपत्र लगइन</span></a>
