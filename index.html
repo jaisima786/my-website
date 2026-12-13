@@ -1371,6 +1371,11 @@ html body #publicPdfFiles>.media-pdf .public-file-actions a:nth-child(2){order:1
   </div>
   <div id="adminDashboard" hidden>
    <p>लगइन सफल भयो। यहाँबाट वेबसाइटका लिंक र सार्वजनिक अपडेटहरू व्यवस्थापन गर्न सक्नुहुन्छ।</p>
+   <div class="admin-row" id="googleDriveAdmin">
+    <h3>☁️ Google Drive Storage</h3>
+    <p id="googleDriveStatus">Google Drive जडान जाँच हुँदैछ...</p>
+    <div class="admin-actions"><button id="googleDriveConnect" type="button">Google Drive जोड्नुहोस्</button></div>
+   </div>
    <div class="admin-row">
     <h3>नयाँ वेबसाइट लिंक थप्नुहोस्</h3>
     <label for="linkCategory">कुन भागमा देखाउने?</label>
@@ -1444,10 +1449,31 @@ themeToggle.addEventListener('click',()=>setTheme(document.body.classList.contai
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase = createClient('https://dirkhscbgifgyucqrobl.supabase.co','sb_publishable_XANo30KLtz4iiGea68XGPg_dkA9IYgC');
+const googleDriveStatus=document.getElementById('googleDriveStatus');
+async function checkGoogleDriveStatus(){
+ try{
+  const {data,error}=await supabase.functions.invoke('google-drive',{body:{action:'status'}});
+  if(error)throw error;
+  googleDriveStatus.textContent=data?.connected?'Google Drive जोडिएको छ।':'Google Drive अझै जोडिएको छैन।';
+  document.getElementById('googleDriveConnect').textContent=data?.connected?'Google Drive फेरि जोड्नुहोस्':'Google Drive जोड्नुहोस्';
+ }catch(e){googleDriveStatus.textContent='Google Drive स्थिति जाँच हुन सकेन: '+(e.message||e)}
+}
+document.getElementById('googleDriveConnect').addEventListener('click',async()=>{
+ const button=document.getElementById('googleDriveConnect');button.disabled=true;googleDriveStatus.textContent='Google मा जडान हुँदैछ...';
+ try{
+  const {data,error}=await supabase.functions.invoke('google-drive',{body:{action:'connect'}});
+  if(error)throw error;
+  if(!data?.url)throw new Error(data?.error||'Google authorization link बनेन');
+  window.location.href=data.url;
+ }catch(e){googleDriveStatus.textContent='जडान हुन सकेन: '+(e.message||e);button.disabled=false}
+});
+if(new URLSearchParams(location.search).has('drive_connected')){history.replaceState({},'',location.pathname+location.hash)}
+if(new URLSearchParams(location.search).has('drive_error')){googleDriveStatus.textContent='Google Drive जडान त्रुटि: '+new URLSearchParams(location.search).get('drive_error');history.replaceState({},'',location.pathname+location.hash)}
+
 const modal=document.getElementById('adminModal'), loginBox=document.getElementById('adminLogin'), dash=document.getElementById('adminDashboard');
 const msg=document.getElementById('adminMessage'), status=document.getElementById('adminStatus'), posts=document.getElementById('adminPosts');
 let editingId=null, editingLinkId=null;
-document.getElementById('adminOpen').addEventListener('click',async()=>{modal.classList.add('open');const {data:{session}}=await supabase.auth.getSession();showSession(!!session);if(session){loadPosts();loadLinks();loadAdminGallery();loadAdminStoredFiles('pdfs','adminPdfFiles','pdfStatus','pdf');loadAdminStoredFiles('videos','adminVideoFiles','videoStatus','video')}});
+document.getElementById('adminOpen').addEventListener('click',async()=>{modal.classList.add('open');const {data:{session}}=await supabase.auth.getSession();showSession(!!session);if(session){checkGoogleDriveStatus();loadPosts();loadLinks();loadAdminGallery();loadAdminStoredFiles('pdfs','adminPdfFiles','pdfStatus','pdf');loadAdminStoredFiles('videos','adminVideoFiles','videoStatus','video')}});
 document.getElementById('adminClose').addEventListener('click',()=>modal.classList.remove('open'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 function showSession(ok){loginBox.hidden=ok;dash.hidden=!ok;msg.textContent='';}
@@ -1478,7 +1504,7 @@ document.getElementById('linkSave').addEventListener('click',async()=>{const cat
 function resetLinkForm(){editingLinkId=null;['linkTitle','linkUrl','linkDescription'].forEach(id=>document.getElementById(id).value='');document.getElementById('linkCategory').value='government';document.getElementById('linkSave').textContent='लिंक सुरक्षित गर्नुहोस्';document.getElementById('linkCancel').hidden=true}
 document.getElementById('linkCancel').addEventListener('click',resetLinkForm);
 
-document.getElementById('adminSignIn').addEventListener('click',async()=>{msg.textContent='लगइन हुँदैछ...';const email=document.getElementById('adminEmail').value,password=document.getElementById('adminPassword').value;const {error}=await supabase.auth.signInWithPassword({email,password});if(error){msg.textContent='लगइन भएन: '+error.message;return}showSession(true);loadPosts();loadLinks();loadAdminGallery()});
+document.getElementById('adminSignIn').addEventListener('click',async()=>{msg.textContent='लगइन हुँदैछ...';const email=document.getElementById('adminEmail').value,password=document.getElementById('adminPassword').value;const {error}=await supabase.auth.signInWithPassword({email,password});if(error){msg.textContent='लगइन भएन: '+error.message;return}showSession(true);checkGoogleDriveStatus();loadPosts();loadLinks();loadAdminGallery()});
 document.getElementById('adminSignOut').addEventListener('click',async()=>{await supabase.auth.signOut();showSession(false);status.textContent='लगआउट भयो'});
 document.getElementById('postSave').addEventListener('click',async()=>{const title=document.getElementById('postTitle').value.trim(),body=document.getElementById('postBody').value.trim();if(!title||!body){status.textContent='शीर्षक र विवरण दुवै लेख्नुहोस्।';return}let q;if(editingId)q=supabase.from('site_updates').update({title,body}).eq('id',editingId);else q=supabase.from('site_updates').insert({title,body});const {error}=await q;if(error){status.textContent=error.message;return}editingId=null;document.getElementById('postTitle').value='';document.getElementById('postBody').value='';document.getElementById('postSave').textContent='अपडेट प्रकाशित गर्नुहोस्';status.textContent='सुरक्षित भयो।';loadPosts()});
 supabase.auth.onAuthStateChange((_event,session)=>showSession(!!session));
