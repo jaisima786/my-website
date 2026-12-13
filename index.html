@@ -973,6 +973,52 @@ html body #important-files .sectionHead p{
   margin-top:3px!important;
   margin-bottom:8px!important;
 }
+
+/* Compact PDF cards: keep the box only as large as its filename */
+html body #publicPdfFiles{
+ display:flex!important;
+ flex-wrap:wrap!important;
+ align-items:flex-start!important;
+ justify-content:flex-start!important;
+ gap:8px!important;
+}
+html body #publicPdfFiles .media-pdf{
+ display:inline-flex!important;
+ flex:0 1 auto!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ width:max-content!important;
+ max-width:100%!important;
+ min-width:0!important;
+ height:auto!important;
+ min-height:0!important;
+ padding:4px 7px!important;
+ margin:0!important;
+ border:1px solid #dfe5f3!important;
+ border-radius:7px!important;
+ background:#fff!important;
+ box-shadow:none!important;
+}
+html body #publicPdfFiles .media-pdf .media-pdf-thumb{
+ display:none!important;
+}
+html body #publicPdfFiles .media-pdf .media-card-name{
+ width:auto!important;
+ max-width:100%!important;
+ margin:0!important;
+ padding:0!important;
+ font-size:12px!important;
+ line-height:1.3!important;
+ font-weight:700!important;
+ text-align:left!important;
+ overflow-wrap:anywhere!important;
+}
+html body #publicPdfFiles .media-pdf .public-file-actions{
+ justify-content:flex-start!important;
+ margin-top:3px!important;
+ padding:0!important;
+ gap:8px!important;
+}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
