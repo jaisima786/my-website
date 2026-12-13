@@ -789,7 +789,7 @@ body.dark .site-global-search-results a:hover{background:#35415f}
 /* Header navigation menus positioned in the marked open space */
 .nav>.wrap{width:calc(100% - 1in);max-width:none}
 .main-nav-menu{display:flex;align-items:center;justify-content:center;gap:9px;flex:1;min-width:0}
-.nav-menu-link,.nav-dropdown>summary{list-style:none;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #d6def2;border-radius:10px;background:linear-gradient(145deg,#fff,#edf2ff);color:#33416e;font-size:13px;font-weight:800;box-shadow:0 3px 0 #8795bd55,0 5px 10px #26345b12,inset 0 1px 0 #fff}
+.nav-menu-link,.nav-dropdown>summary{list-style:none;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;padding:10px 14px;border:1px solid #ffffffa8;border-radius:11px;background:linear-gradient(145deg,#ffe36b 0%,#ff9f43 52%,#ed5b35 100%);color:#fff;font-size:13px;font-weight:900;text-shadow:0 1px 2px #80341488;box-shadow:0 4px 0 #b84425,0 7px 13px #9c3c2538,inset 0 1px 0 #ffffffb8;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
 .nav-dropdown>summary::-webkit-details-marker{display:none}
 .nav-dropdown{position:relative}
 .nav-dropdown[open]>summary{background:linear-gradient(145deg,#e8eaff,#d9defe)}
@@ -801,6 +801,13 @@ body.dark .site-global-search-results a:hover{background:#35415f}
 /* Consistent 0.5-inch side margins for every section below the header */
 body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
 @media(max-width:480px){body main .wrap{width:calc(100% - 1in)!important}}
+
+/* Bright, distinct 3D colors for the four top navigation buttons */
+.main-nav-menu>.nav-dropdown:nth-child(1)>summary{background:linear-gradient(145deg,#54d8ff,#2778ef 58%,#1748b8);box-shadow:0 4px 0 #123c91,0 7px 13px #1748b844,inset 0 1px 0 #ffffffb8}
+.main-nav-menu>.nav-menu-link:nth-child(2){background:linear-gradient(145deg,#ffe36b,#ff9d32 58%,#ed6426);box-shadow:0 4px 0 #b64a18,0 7px 13px #a94b2044,inset 0 1px 0 #ffffffb8}
+.main-nav-menu>.nav-menu-link:nth-child(3){background:linear-gradient(145deg,#65f0b0,#19b879 58%,#078454);box-shadow:0 4px 0 #06643f,0 7px 13px #087c5244,inset 0 1px 0 #ffffffb8}
+.main-nav-menu>.nav-dropdown:nth-child(4)>summary{background:linear-gradient(145deg,#e5a0ff,#a65bea 58%,#7035c4);box-shadow:0 4px 0 #56259c,0 7px 13px #6429a644,inset 0 1px 0 #ffffffb8}
+.nav-menu-link:hover,.nav-dropdown>summary:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 0 #52608b,0 10px 16px #26345b35,inset 0 1px 0 #ffffffcc}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
