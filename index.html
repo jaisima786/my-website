@@ -927,6 +927,27 @@ html body #publicGallery>.media-photo>img{
 #publicGallery .media-photo-more-wrap>.media-more-card strong{font-size:46px!important}
 #publicGallery .media-photo-more-wrap>.media-more-card span{font-size:18px!important}
 #publicGallery .media-photo-more-wrap>.media-more-card small{font-size:12px!important}
+
+/* Full-size photo archive: four photos per row, no cropping */
+#mediaArchiveContent .media-archive-grid.photo-grid{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:8px!important;
+ align-items:start!important;
+}
+#mediaArchiveContent .photo-grid .media-photo{
+ width:100%!important;min-width:0!important;overflow:visible!important;
+}
+#mediaArchiveContent .photo-grid .media-photo img{
+ display:block!important;width:100%!important;max-width:100%!important;
+ height:auto!important;max-height:none!important;object-fit:contain!important;
+ margin:0!important;border-radius:0!important;
+}
+@media(max-width:600px){
+ #mediaArchiveContent .media-archive-grid.photo-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;
+ }
+}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
