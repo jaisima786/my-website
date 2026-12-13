@@ -815,17 +815,29 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
 .government-dropdown-panel a:nth-child(3n+2){border-left-color:#e89a28;background:linear-gradient(90deg,#fff5e8,#fff)}
 .government-dropdown-panel a:nth-child(3n){border-left-color:#1aa477;background:linear-gradient(90deg,#eafaf3,#fff)}
 @media(max-width:760px){.government-dropdown-panel{max-height:55vh;min-width:min(285px,calc(100vw - 80px))}}
+
+/* Important Links dropdown: same stacked colorful rows as Government Services */
+.important-dropdown-panel{min-width:285px;padding:8px;gap:6px}
+.important-dropdown-panel a{display:flex;align-items:center;gap:10px;min-height:42px;padding:8px 10px;border:1px solid #ffffffa8;border-radius:9px;background:linear-gradient(110deg,#eaf4ff,#dceaff);box-shadow:0 3px 0 #a8c5ec,0 5px 10px #26345b12,inset 0 1px 0 #fff;white-space:normal}
+.important-dropdown-panel a:nth-child(2){background:linear-gradient(110deg,#fff3df,#ffe2b8);box-shadow:0 3px 0 #e8b56d,0 5px 10px #26345b12,inset 0 1px 0 #fff}
+.important-dropdown-panel a:nth-child(3){background:linear-gradient(110deg,#e7fbf1,#c8f2df);box-shadow:0 3px 0 #8acbad,0 5px 10px #26345b12,inset 0 1px 0 #fff}
+.important-dropdown-panel a:nth-child(4){background:linear-gradient(110deg,#f5eaff,#e8d5ff);box-shadow:0 3px 0 #c2a0e8,0 5px 10px #26345b12,inset 0 1px 0 #fff}
+.menu-row-number{flex:0 0 27px;height:27px;display:grid;place-items:center;border-radius:7px;background:#ffffffb8;color:#304a7d;font-size:11px;font-weight:900}
+.menu-row-title{flex:1;font-weight:800;color:#26385c}
+.menu-row-arrow{font-weight:900;color:#304a7d}
+.important-dropdown-panel a:hover{transform:translateY(-1px);filter:brightness(1.04)}
+@media(max-width:760px){.important-dropdown-panel{min-width:min(285px,calc(100vw - 80px))}}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
 <body>
 <div class="top"><div class="wrap"><span>ब्रह्मपुरी–३, सर्लाही, नेपाल</span><span>व्यावसायिक परिचय · व्यक्तिगत पोर्टफोलियो</span></div></div>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home"><img class="mark brand-photo" src="profile-salim.jpg" alt="सलिम मियाँ धोबी की फोटो"><span>सलिम मियाँ धोबी</span></a><nav class="main-nav-menu" aria-label="मुख्य मेनु">
-<details class="nav-dropdown"><summary>1. Important Links</summary><div class="nav-dropdown-panel">
-<a href="https://www.sharesansar.com/tax-for-bonus-share" target="_blank" rel="noopener noreferrer">1. Tax for Bonus Share ↗</a>
-<a href="https://www.sharesansar.com/dividend-calculator" target="_blank" rel="noopener noreferrer">2. Dividend Calculator ↗</a>
-<a href="https://www.sharesansar.com/share-calculator" target="_blank" rel="noopener noreferrer">3. Share Calculator ↗</a>
-<a href="https://www.sharesansar.com/existing-issues" target="_blank" rel="noopener noreferrer">4. Existing Issues ↗</a>
+<details class="nav-dropdown important-nav-dropdown"><summary>1. Important Links</summary><div class="nav-dropdown-panel important-dropdown-panel">
+<a href="https://www.sharesansar.com/tax-for-bonus-share" target="_blank" rel="noopener noreferrer"><span class="menu-row-number">01</span><span class="menu-row-title">Tax for Bonus Share</span><span class="menu-row-arrow">↗</span></a>
+<a href="https://www.sharesansar.com/dividend-calculator" target="_blank" rel="noopener noreferrer"><span class="menu-row-number">02</span><span class="menu-row-title">Dividend Calculator</span><span class="menu-row-arrow">↗</span></a>
+<a href="https://www.sharesansar.com/share-calculator" target="_blank" rel="noopener noreferrer"><span class="menu-row-number">03</span><span class="menu-row-title">Share Calculator</span><span class="menu-row-arrow">↗</span></a>
+<a href="https://www.sharesansar.com/existing-issues" target="_blank" rel="noopener noreferrer"><span class="menu-row-number">04</span><span class="menu-row-title">Existing Issues</span><span class="menu-row-arrow">↗</span></a>
 </div></details>
 <details class="nav-dropdown government-nav-dropdown" id="governmentMenu"><summary>2. Government Services</summary><div class="nav-dropdown-panel government-dropdown-panel">
 <a href="https://ctevt.org.np/" target="_blank" rel="noopener noreferrer">1. CTEVT ↗</a>
