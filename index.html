@@ -1473,11 +1473,43 @@ document.getElementById('googleDriveConnect').addEventListener('click',async()=>
 if(new URLSearchParams(location.search).has('drive_connected')){history.replaceState({},'',location.pathname+location.hash)}
 if(new URLSearchParams(location.search).has('drive_error')){googleDriveStatus.textContent='Google Drive जडान त्रुटि: '+new URLSearchParams(location.search).get('drive_error');history.replaceState({},'',location.pathname+location.hash)}
 
+async function getOrCreateDriveFolder(accessToken,folderName){
+ const q="name='"+folderName.replace(/'/g,"\\'")+"' and mimeType='application/vnd.google-apps.folder' and trashed=false";
+ const lookup=await fetch('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+'&spaces=drive&fields=files(id,name)',{headers:{Authorization:'Bearer '+accessToken}});
+ const found=await lookup.json();
+ if(!lookup.ok)throw new Error(found.error?.message||'Google Drive folder खोज्न सकिएन।');
+ if(found.files?.length)return found.files[0].id;
+ const created=await fetch('https://www.googleapis.com/drive/v3/files?fields=id,name',{method:'POST',headers:{Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},body:JSON.stringify({name:folderName,mimeType:'application/vnd.google-apps.folder'})});
+ const folder=await created.json();
+ if(!created.ok||!folder.id)throw new Error(folder.error?.message||folderName+' folder बनाउन सकिएन।');
+ return folder.id;
+}
+async function organizeRegisteredDriveFiles(accessToken){
+ const folderNames={photos:'Photos',pdfs:'PDF Files',videos:'Videos'};
+ const {data:files,error}=await supabase.from('google_drive_files').select('id,category').in('category',['photos','pdfs','videos']);
+ if(error)throw new Error('पहिलेका Drive फाइलहरूको सूची पढ्न सकिएन।');
+ const folderIds={};
+ for(const row of files||[]){
+  const folderName=folderNames[row.category];if(!folderName)continue;
+  if(!folderIds[row.category])folderIds[row.category]=await getOrCreateDriveFolder(accessToken,folderName);
+  const metaRes=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(row.id)+'?fields=id,parents',{headers:{Authorization:'Bearer '+accessToken}});
+  if(!metaRes.ok)continue;
+  const meta=await metaRes.json(),parents=meta.parents||[];
+  if(parents.includes(folderIds[row.category]))continue;
+  const params=new URLSearchParams({addParents:folderIds[row.category],fields:'id,parents'});
+  if(parents.length)params.set('removeParents',parents.join(','));
+  await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(row.id)+'?'+params.toString(),{method:'PATCH',headers:{Authorization:'Bearer '+accessToken}});
+ }
+ return folderIds;
+}
 async function uploadFileToGoogleDrive(file,category,displayName){
  const {data:tokenData,error:tokenError}=await supabase.functions.invoke('google-drive',{body:{action:'access-token'}});
  if(tokenError||!tokenData?.access_token)throw new Error(tokenError?.message||'Google Drive access token प्राप्त भएन। Admin मा Drive जोडिएको छ कि जाँच्नुहोस्।');
+ const folderNames={photos:'Photos',pdfs:'PDF Files',videos:'Videos',profile:'Profile'};
+ const folderId=await getOrCreateDriveFolder(tokenData.access_token,folderNames[category]||'Other Files');
+ await organizeRegisteredDriveFiles(tokenData.access_token);
  const boundary='----WebsiteDrive'+crypto.randomUUID().replace(/-/g,'');
- const metadata={name:displayName,mimeType:file.type||'application/octet-stream'};
+ const metadata={name:displayName,mimeType:file.type||'application/octet-stream',parents:[folderId]};
  const body=new Blob([
   '--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(metadata)+'\r\n',
   '--'+boundary+'\r\nContent-Type: '+(file.type||'application/octet-stream')+'\r\n\r\n',
