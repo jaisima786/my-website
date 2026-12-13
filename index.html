@@ -944,6 +944,9 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
 
 <section id="important-files"><div class="wrap"><div class="sectionHead"><small>IMPORTANT FILES</small><h2>📁 Important Files</h2><p>महत्त्वपूर्ण फाइल तथा कागजातका लिंकहरू यहाँ राख्नुहोस्।</p></div><div class="skillgrid" id="importantFileLinks"></div></div></section>
 
+<section id="pdf-library"><div class="wrap"><div class="sectionHead"><small>PDF DOCUMENTS</small><h2>📄 PDF फाइलहरू</h2><p>यहाँबाट अपलोड गरिएका PDF कागजात खोल्न वा डाउनलोड गर्न सक्नुहुन्छ।</p></div><div class="skillgrid" id="publicPdfFiles"></div></div></section>
+<section id="video-library"><div class="wrap"><div class="sectionHead"><small>VIDEO LIBRARY</small><h2>🎬 भिडियोहरू</h2><p>अपलोड गरिएका भिडियोहरू यहाँ हेर्नुहोस्।</p></div><div class="skillgrid" id="publicVideoFiles"></div></div></section>
+
 <section id="television"><div class="wrap"><div class="sectionHead"><small>LIVE TELEVISION</small><h2>📺 Television TV Links</h2><p>लाइभ टिभी हेर्न तलका लिंक खोल्नुहोस्।</p></div><div class="skillgrid" id="televisionLinks">
 <a class="skill market-link television-card" href="https://webtv.nettv.com.np/livetv" target="_blank" rel="noopener noreferrer"><img class="television-logo" src="https://www.google.com/s2/favicons?domain=nettv.com.np&sz=128" alt="NETTV logo"><b>NETTV Live TV</b><span>लाइभ टेलिभिजन</span></a>
 <a class="skill market-link television-card" href="https://tvgarden.world/" target="_blank" rel="noopener noreferrer"><img class="television-logo" src="https://www.google.com/s2/favicons?domain=tvgarden.world&sz=128" alt="TV Garden logo"><b>TV Garden</b><span>Live TV Channels</span></a>
@@ -1001,6 +1004,24 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
     <div class="admin-status" id="galleryStatus" aria-live="polite"></div>
     <div id="adminGallery" class="admin-gallery-list"></div>
    </div>
+   <div class="admin-row">
+    <h3>📄 PDF फाइल अपलोड गर्नुहोस्</h3>
+    <p>PDF कागजातहरू छुट्टै PDF Storage मा सुरक्षित हुनेछन्। (प्रत्येक बढीमा 50 MB)</p>
+    <label for="pdfFiles">PDF फाइल छान्नुहोस्</label>
+    <input id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple>
+    <div class="admin-actions"><button id="pdfUpload" type="button">PDF अपलोड गर्नुहोस्</button></div>
+    <div class="admin-status" id="pdfStatus" aria-live="polite"></div>
+    <div id="adminPdfFiles"></div>
+   </div>
+   <div class="admin-row">
+    <h3>🎬 भिडियो अपलोड गर्नुहोस्</h3>
+    <p>भिडियोहरू छुट्टै Videos Storage मा सुरक्षित हुनेछन्। MP4, WEBM, MOV वा OGG (प्रत्येक बढीमा 100 MB)</p>
+    <label for="videoFiles">भिडियो फाइल छान्नुहोस्</label>
+    <input id="videoFiles" type="file" accept="video/mp4,video/webm,video/quicktime,video/ogg,.mp4,.webm,.mov,.ogg" multiple>
+    <div class="admin-actions"><button id="videoUpload" type="button">भिडियो अपलोड गर्नुहोस्</button></div>
+    <div class="admin-status" id="videoStatus" aria-live="polite"></div>
+    <div id="adminVideoFiles"></div>
+   </div>
    <div class="admin-actions admin-top-actions"><button id="postSave" type="button">नयाँ अपडेट प्रकाशित गर्नुहोस्</button></div>
    <label for="postTitle">शीर्षक</label><input id="postTitle" maxlength="120" placeholder="अपडेटको शीर्षक">
    <label for="postBody">विवरण</label><textarea id="postBody" maxlength="3000" placeholder="अपडेटको विवरण"></textarea>
@@ -1028,7 +1049,7 @@ const supabase = createClient('https://dirkhscbgifgyucqrobl.supabase.co','sb_pub
 const modal=document.getElementById('adminModal'), loginBox=document.getElementById('adminLogin'), dash=document.getElementById('adminDashboard');
 const msg=document.getElementById('adminMessage'), status=document.getElementById('adminStatus'), posts=document.getElementById('adminPosts');
 let editingId=null, editingLinkId=null;
-document.getElementById('adminOpen').addEventListener('click',async()=>{modal.classList.add('open');const {data:{session}}=await supabase.auth.getSession();showSession(!!session);if(session){loadPosts();loadLinks();loadAdminGallery()}});
+document.getElementById('adminOpen').addEventListener('click',async()=>{modal.classList.add('open');const {data:{session}}=await supabase.auth.getSession();showSession(!!session);if(session){loadPosts();loadLinks();loadAdminGallery();loadAdminStoredFiles('pdfs','adminPdfFiles','pdfStatus','pdf');loadAdminStoredFiles('videos','adminVideoFiles','videoStatus','video')}});
 document.getElementById('adminClose').addEventListener('click',()=>modal.classList.remove('open'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 function showSession(ok){loginBox.hidden=ok;dash.hidden=!ok;msg.textContent='';}
@@ -1137,6 +1158,58 @@ async function loadGallery(){
   card.append(img,name);grid.append(card);
  });
 }
+async function loadPublicFiles(bucket,hostId,kind){
+ const host=document.getElementById(hostId);if(!host)return;host.innerHTML='';
+ const {data,error}=await supabase.storage.from(bucket).list('',{limit:1000,sortBy:{column:'created_at',order:'desc'}});
+ if(error){host.textContent='फाइल सूची लोड भएन।';return}
+ const files=(data||[]).filter(x=>x.id);
+ if(!files.length){host.textContent=kind==='pdf'?'अहिलेसम्म PDF फाइल छैन।':'अहिलेसम्म भिडियो छैन।';return}
+ files.forEach(file=>{
+  const url=supabase.storage.from(bucket).getPublicUrl(file.name).data.publicUrl;
+  const card=document.createElement('div');card.className='skill market-link';
+  if(kind==='pdf'){
+   const title=document.createElement('b');title.textContent='📄 '+file.name;
+   const open=document.createElement('a');open.href=url;open.target='_blank';open.rel='noopener noreferrer';open.textContent='PDF खोल्नुहोस् ↗';open.style.display='block';open.style.marginTop='10px';open.style.color='#5555c9';open.style.fontWeight='700';
+   const download=document.createElement('a');download.href=url;download.download=file.name;download.textContent='डाउनलोड गर्नुहोस् ↓';download.style.display='block';download.style.marginTop='5px';card.append(title,open,download);
+  }else{
+   const title=document.createElement('b');title.textContent=file.name;
+   const video=document.createElement('video');video.src=url;video.controls=true;video.preload='metadata';video.style.width='100%';video.style.maxHeight='260px';video.style.borderRadius='12px';video.style.marginTop='8px';card.append(title,video);
+  }
+  host.append(card);
+ });
+}
+async function loadAdminStoredFiles(bucket,hostId,statusId,kind){
+ const host=document.getElementById(hostId),status=document.getElementById(statusId);if(!host)return;host.innerHTML='';
+ const {data,error}=await supabase.storage.from(bucket).list('',{limit:1000,sortBy:{column:'created_at',order:'desc'}});
+ if(error){status.textContent='फाइल सूची लोड भएन: '+error.message;return}
+ (data||[]).filter(x=>x.id).forEach(file=>{
+  const row=document.createElement('div');row.className='admin-row';const name=document.createElement('strong');name.textContent=(kind==='pdf'?'📄 ':'🎬 ')+file.name;
+  const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='हटाउनुहोस्';
+  del.addEventListener('click',async()=>{if(!confirm('यो फाइल हटाउने?'))return;const {error}=await supabase.storage.from(bucket).remove([file.name]);if(error){status.textContent='हटाउन सकिएन: '+error.message;return}status.textContent='फाइल हटाइयो।';await loadAdminStoredFiles(bucket,hostId,statusId,kind);await loadPublicFiles(bucket,kind==='pdf'?'publicPdfFiles':'publicVideoFiles',kind)});
+  row.append(name,del);host.append(row);
+ });
+}
+async function uploadStoredFiles(inputId,bucket,statusId,buttonId,kind){
+ const input=document.getElementById(inputId),files=[...(input.files||[])],status=document.getElementById(statusId),button=document.getElementById(buttonId);
+ if(!files.length){status.textContent='पहिले फाइल छान्नुहोस्।';return}
+ const allowed=kind==='pdf'?['application/pdf']:['video/mp4','video/webm','video/quicktime','video/ogg'];
+ const max=kind==='pdf'?50*1024*1024:100*1024*1024;
+ const invalid=files.find(f=>!allowed.includes(f.type)||f.size>max);
+ if(invalid){status.textContent=kind==='pdf'?'PDF फाइल मात्र छान्नुहोस् (अधिकतम 50 MB)।':'MP4, WEBM, MOV वा OGG भिडियो छान्नुहोस् (अधिकतम 100 MB)।';return}
+ button.disabled=true;let uploaded=0;
+ for(let i=0;i<files.length;i++){
+  const file=files[i],safeName=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-'),path=Date.now()+'-'+i+'-'+safeName;
+  status.textContent='अपलोड हुँदैछ: '+(i+1)+' / '+files.length;
+  const {error}=await supabase.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+  if(error){status.textContent='अपलोड रोकियो: '+error.message+' (सफल: '+uploaded+')';button.disabled=false;return}
+  uploaded++;
+ }
+ input.value='';button.disabled=false;status.textContent=uploaded+' वटा फाइल सफलतापूर्वक अपलोड भए।';
+ await loadAdminStoredFiles(bucket,kind==='pdf'?'adminPdfFiles':'adminVideoFiles',statusId,kind);
+ await loadPublicFiles(bucket,kind==='pdf'?'publicPdfFiles':'publicVideoFiles',kind);
+}
+document.getElementById('pdfUpload').addEventListener('click',()=>uploadStoredFiles('pdfFiles','pdfs','pdfStatus','pdfUpload','pdf'));
+document.getElementById('videoUpload').addEventListener('click',()=>uploadStoredFiles('videoFiles','videos','videoStatus','videoUpload','video'));
 async function loadAdminGallery(){
  const host=document.getElementById('adminGallery');if(!host)return;host.innerHTML='';
  const {data,error}=await supabase.storage.from(galleryBucket).list('',{limit:1000,sortBy:{column:'created_at',order:'desc'}});
@@ -1183,6 +1256,8 @@ clearUpdatesSearch?.addEventListener('click',()=>{updatesSearch.value='';filterP
 loadPublic();
 loadLinks();
 loadGallery();
+loadPublicFiles('pdfs','publicPdfFiles','pdf');
+loadPublicFiles('videos','publicVideoFiles','video');
 async function loadPublic(){const {data,error}=await supabase.from('site_updates').select('id,title,body,created_at').order('created_at',{ascending:false});const pub=document.getElementById('publicUpdates'),section=document.getElementById('siteUpdates');section.style.display='block';pub.innerHTML='';if(error||!data?.length){const empty=document.createElement('p');empty.className='update-empty';empty.textContent='अहिलेसम्म कुनै नयाँ अपडेट प्रकाशित गरिएको छैन।';pub.append(empty);return}for(const p of data){const el=document.createElement('article');el.className='item';const dot=document.createElement('span');dot.className='dot';const wrap=document.createElement('div');const h=document.createElement('h3');h.textContent=p.title;const b=document.createElement('p');b.textContent=p.body;wrap.append(h,b);el.append(dot,wrap);pub.append(el)}}
 </script>
 
