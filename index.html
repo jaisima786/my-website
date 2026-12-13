@@ -1707,9 +1707,10 @@ async function loadGallery(){
  grid.innerHTML='';galleryPhotoItems=[];publicMedia.photos=[];
  if(error){grid.innerHTML='<p class="gallery-empty">ग्यालरी लोड हुन सकेन।</p>';return}
  const photos=(data||[]).filter(x=>x.id && /\.(jpe?g|png|webp|gif)$/i.test(x.name));
- galleryPhotoItems=photos.map(p=>({name:p.name,url:supabase.storage.from(galleryBucket).getPublicUrl(p.name).data.publicUrl}));
+ galleryPhotoItems=photos.map(p=>({name:p.name,url:supabase.storage.from(galleryBucket).getPublicUrl(p.name).data.publicUrl,created_at:p.created_at||p.updated_at||null}));
  const {data:drivePhotos}=await supabase.from('google_drive_files').select('id,name,created_at').eq('category','photos').order('created_at',{ascending:false});
- for(const p of (drivePhotos||[]))galleryPhotoItems.push({name:p.name,url:'https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w1200',drive:true,id:p.id});
+ for(const p of (drivePhotos||[]))galleryPhotoItems.push({name:p.name,url:'https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w1200',drive:true,id:p.id,created_at:p.created_at});
+ galleryPhotoItems.sort((a,b)=>new Date(b.created_at||0).getTime()-new Date(a.created_at||0).getTime());
  publicMedia.photos=galleryPhotoItems;
  if(!galleryPhotoItems.length){grid.innerHTML='<p class="gallery-empty">अहिलेसम्म कुनै फोटो अपलोड गरिएको छैन।</p>';return}
  renderMediaPreview(grid,galleryPhotoItems,'photo');
@@ -1720,10 +1721,11 @@ async function loadPublicFiles(bucket,hostId,kind){
  (data||[]).sort((a,b)=>new Date(b.created_at||b.updated_at||0).getTime()-new Date(a.created_at||a.updated_at||0).getTime());
  if(error){host.textContent='फाइल सूची लोड भएन।';return}
  const files=(data||[]).filter(x=>x.id);
- const items=files.map(file=>({name:file.name,url:supabase.storage.from(bucket).getPublicUrl(file.name).data.publicUrl}));
+ const items=files.map(file=>({name:file.name,url:supabase.storage.from(bucket).getPublicUrl(file.name).data.publicUrl,created_at:file.created_at||file.updated_at||null}));
  const category=kind==='pdf'?'pdfs':'videos';
  const {data:driveFiles}=await supabase.from('google_drive_files').select('id,name,created_at').eq('category',category).order('created_at',{ascending:false});
- for(const file of (driveFiles||[]))items.push({name:file.name,url:'https://drive.google.com/uc?export=download&id='+encodeURIComponent(file.id),drive:true,id:file.id});
+ for(const file of (driveFiles||[]))items.push({name:file.name,url:'https://drive.google.com/uc?export=download&id='+encodeURIComponent(file.id),drive:true,id:file.id,created_at:file.created_at});
+ items.sort((a,b)=>new Date(b.created_at||0).getTime()-new Date(a.created_at||0).getTime());
  publicMedia[category]=items;
  if(!items.length){host.textContent=kind==='pdf'?'अहिलेसम्म PDF फाइल छैन।':'अहिलेसम्म भिडियो छैन।';return}
  renderMediaPreview(host,items,kind);
