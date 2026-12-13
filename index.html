@@ -1030,27 +1030,30 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
    </div>
    <div class="admin-row gallery-admin">
     <h3>📸 Gallery मा फोटो अपलोड गर्नुहोस्</h3>
-    <p>एकै पटक धेरै फोटो छान्न सक्नुहुन्छ। JPG, PNG, WEBP वा GIF (प्रत्येक फोटो बढीमा 10 MB)।</p>
+    <p>एकै पटक धेरै फोटो छान्न सक्नुहुन्छ। हर फोटो का लागि अपना नाम लिखें। JPG, PNG, WEBP वा GIF (प्रत्येक फोटो बढीमा 10 MB)।</p>
     <label for="galleryFiles">फोटो छान्नुहोस्</label>
     <input id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+    <div id="galleryNameFields" class="upload-name-fields"></div>
     <div class="admin-actions"><button id="galleryUpload" type="button">फोटो अपलोड गर्नुहोस्</button></div>
     <div class="admin-status" id="galleryStatus" aria-live="polite"></div>
     <div id="adminGallery" class="admin-gallery-list"></div>
    </div>
    <div class="admin-row">
     <h3>📄 PDF फाइल अपलोड गर्नुहोस्</h3>
-    <p>PDF कागजातहरू छुट्टै PDF Storage मा सुरक्षित हुनेछन्। (प्रत्येक बढीमा 50 MB)</p>
+    <p>PDF का लागि अपना नाम लिखें; वेबसाइटमा यही नाम देखिनेछ। (प्रत्येक बढीमा 50 MB)</p>
     <label for="pdfFiles">PDF फाइल छान्नुहोस्</label>
     <input id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple>
+    <div id="pdfNameFields" class="upload-name-fields"></div>
     <div class="admin-actions"><button id="pdfUpload" type="button">PDF अपलोड गर्नुहोस्</button></div>
     <div class="admin-status" id="pdfStatus" aria-live="polite"></div>
     <div id="adminPdfFiles"></div>
    </div>
    <div class="admin-row">
     <h3>🎬 भिडियो अपलोड गर्नुहोस्</h3>
-    <p>भिडियोहरू छुट्टै Videos Storage मा सुरक्षित हुनेछन्। MP4, WEBM, MOV वा OGG (प्रत्येक बढीमा 100 MB)</p>
+    <p>भिडियो का लागि अपना नाम लिखें; वेबसाइटमा यही नाम देखिनेछ। MP4, WEBM, MOV वा OGG (प्रत्येक बढीमा 100 MB)</p>
     <label for="videoFiles">भिडियो फाइल छान्नुहोस्</label>
     <input id="videoFiles" type="file" accept="video/mp4,video/webm,video/quicktime,video/ogg,.mp4,.webm,.mov,.ogg" multiple>
+    <div id="videoNameFields" class="upload-name-fields"></div>
     <div class="admin-actions"><button id="videoUpload" type="button">भिडियो अपलोड गर्नुहोस्</button></div>
     <div class="admin-status" id="videoStatus" aria-live="polite"></div>
     <div id="adminVideoFiles"></div>
@@ -1205,13 +1208,38 @@ async function loadPublicFiles(bucket,hostId,kind){
    const open=document.createElement('a');open.href=url;open.target='_blank';open.rel='noopener noreferrer';open.textContent='PDF खोल्नुहोस् ↗';open.style.display='block';open.style.marginTop='10px';open.style.color='#5555c9';open.style.fontWeight='700';
    const download=document.createElement('a');download.href=url;download.download=file.name;download.textContent='डाउनलोड गर्नुहोस् ↓';download.style.display='block';download.style.marginTop='5px';card.append(title,open,download);
   }else{
-   const title=document.createElement('b');title.textContent=file.name;
+   const title=document.createElement('b');title.textContent=visibleUploadName(file.name);
    const video=document.createElement('video');video.src=url;video.controls=true;video.preload='metadata';video.style.width='100%';video.style.maxHeight='260px';video.style.borderRadius='12px';video.style.marginTop='8px';card.append(title,video);
   }
   host.append(card);
  });
 }
-async function loadAdminStoredFiles(bucket,hostId,statusId,kind){
+function visibleUploadName(storageName){
+  return storageName.replace(/^\d+-\d+-/,'').replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim() || storageName;
+ }
+ function safeUploadName(value,originalName){
+  const ext=(originalName.match(/\.[^.]+$/)||[''])[0].toLowerCase();
+  const base=(value||'').trim().replace(/\.[^.]+$/,'').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'');
+  return (base||'file')+ext;
+ }
+ function renderUploadNameFields(inputId,hostId){
+  const input=document.getElementById(inputId),host=document.getElementById(hostId);if(!input||!host)return;
+  host.innerHTML='';
+  [...(input.files||[])].forEach((file,index)=>{
+   const wrap=document.createElement('label');wrap.className='upload-name-row';
+   const caption=document.createElement('span');caption.textContent='फाइल '+(index+1)+' का नाम';
+   const field=document.createElement('input');field.type='text';field.className='upload-custom-name';field.value=file.name.replace(/\.[^.]+$/,'');field.placeholder='अपना नाम लिखें';field.dataset.index=String(index);
+   wrap.append(caption,field);host.append(wrap);
+  });
+ }
+ [['galleryFiles','galleryNameFields'],['pdfFiles','pdfNameFields'],['videoFiles','videoNameFields']].forEach(([inputId,hostId])=>{
+  document.getElementById(inputId)?.addEventListener('change',()=>renderUploadNameFields(inputId,hostId));
+ });
+ function chosenUploadName(hostId,index,file){
+  const field=document.querySelector('#'+hostId+' .upload-custom-name[data-index="'+index+'"]');
+  return safeUploadName(field?.value||'',file.name);
+ }
+ async function loadAdminStoredFiles(bucket,hostId,statusId,kind){
  const host=document.getElementById(hostId),status=document.getElementById(statusId);if(!host)return;host.innerHTML='';
  const {data,error}=await supabase.storage.from(bucket).list('',{limit:1000,sortBy:{column:'created_at',order:'desc'}});
  if(error){status.textContent='फाइल सूची लोड भएन: '+error.message;return}
@@ -1231,7 +1259,7 @@ async function loadAdminStoredFiles(bucket,hostId,statusId,kind){
   const preview=document.createElement('div');preview.className='admin-mini-preview';
   if(kind==='video'){const vid=document.createElement('video');vid.src=url;vid.preload='metadata';vid.muted=true;vid.playsInline=true;preview.append(vid)}
   else{const icon=document.createElement('span');icon.textContent='PDF';preview.append(icon)}
-  const name=document.createElement('span');name.className='admin-mini-name';name.textContent=file.name;name.title=file.name;
+  const name=document.createElement('span');name.className='admin-mini-name';name.textContent=visibleUploadName(file.name);name.title=visibleUploadName(file.name);
   const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='×';del.title='हटाउनुहोस्';del.setAttribute('aria-label',file.name+' हटाउनुहोस्');
   del.addEventListener('click',async()=>{if(!confirm('यो फाइल हटाउने?'))return;const {error}=await supabase.storage.from(bucket).remove([file.name]);if(error){status.textContent='हटाउन सकिएन: '+error.message;return}status.textContent='फाइल हटाइयो।';await loadAdminStoredFiles(bucket,hostId,statusId,kind);await loadPublicFiles(bucket,kind==='pdf'?'publicPdfFiles':'publicVideoFiles',kind)});
   row.append(preview,name,del);grid.append(row);
@@ -1246,7 +1274,7 @@ async function uploadStoredFiles(inputId,bucket,statusId,buttonId,kind){
  if(invalid){status.textContent=kind==='pdf'?'PDF फाइल मात्र छान्नुहोस् (अधिकतम 50 MB)।':'MP4, WEBM, MOV वा OGG भिडियो छान्नुहोस् (अधिकतम 100 MB)।';return}
  button.disabled=true;let uploaded=0;
  for(let i=0;i<files.length;i++){
-  const file=files[i],safeName=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-'),path=Date.now()+'-'+i+'-'+safeName;
+  const file=files[i],namedFile=chosenUploadName(kind==='pdf'?'pdfNameFields':'videoNameFields',i,file),path=Date.now()+'-'+i+'-'+namedFile;
   status.textContent='अपलोड हुँदैछ: '+(i+1)+' / '+files.length;
   const {error}=await supabase.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
   if(error){status.textContent='अपलोड रोकियो: '+error.message+' (सफल: '+uploaded+')';button.disabled=false;return}
@@ -1289,8 +1317,8 @@ document.getElementById('galleryUpload').addEventListener('click',async()=>{
  const button=document.getElementById('galleryUpload');button.disabled=true;
  let uploaded=0;
  for(let i=0;i<files.length;i++){
-  const file=files[i],safeName=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-');
-  const path=Date.now()+'-'+i+'-'+safeName;
+  const file=files[i],namedFile=chosenUploadName('galleryNameFields',i,file);
+  const path=Date.now()+'-'+i+'-'+namedFile;
   galleryStatus.textContent='अपलोड हुँदैछ: '+(i+1)+' / '+files.length;
   const {error}=await supabase.storage.from(galleryBucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
   if(error){galleryStatus.textContent='अपलोड रोकियो: '+error.message+' (सफल: '+uploaded+')';button.disabled=false;return}
