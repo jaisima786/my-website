@@ -1163,4 +1163,14 @@ loadLinks();
 loadGallery();
 async function loadPublic(){const {data,error}=await supabase.from('site_updates').select('id,title,body,created_at').order('created_at',{ascending:false});const pub=document.getElementById('publicUpdates'),section=document.getElementById('siteUpdates');section.style.display='block';pub.innerHTML='';if(error||!data?.length){const empty=document.createElement('p');empty.className='update-empty';empty.textContent='अहिलेसम्म कुनै नयाँ अपडेट प्रकाशित गरिएको छैन।';pub.append(empty);return}for(const p of data){const el=document.createElement('article');el.className='item';const dot=document.createElement('span');dot.className='dot';const wrap=document.createElement('div');const h=document.createElement('h3');h.textContent=p.title;const b=document.createElement('p');b.textContent=p.body;wrap.append(h,b);el.append(dot,wrap);pub.append(el)}}
 </script>
+
+<script>
+/* Close navigation dropdowns when clicking anywhere outside them. */
+document.addEventListener('click', function(event) {
+  const clickedDropdown = event.target.closest('.nav-dropdown');
+  document.querySelectorAll('.main-nav-menu .nav-dropdown[open]').forEach(function(menu) {
+    if (menu !== clickedDropdown) menu.removeAttribute('open');
+  });
+});
+</script>
 </body></html>
