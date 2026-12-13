@@ -890,10 +890,11 @@ body main .wrap{width:calc(100% - 1in)!important;max-width:none!important;margin
 
 /* Media preview layout: 4 columns, maximum 3 rows */
 #publicGallery,#publicVideoFiles,#publicPdfFiles{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row;align-items:start;gap:14px}
+#publicGallery{row-gap:0.3mm!important;column-gap:0.3mm!important}
 #publicGallery .media-photo img{width:min(100%,2in);height:2.5in;object-fit:cover}
 #publicVideoFiles .media-video video{width:100%;height:2in;object-fit:contain}
 #publicPdfFiles .media-pdf .media-pdf-thumb{height:1in}
-@media(max-width:600px){#publicGallery,#publicVideoFiles,#publicPdfFiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}#publicGallery .media-photo img{width:100%;height:2.5in}#publicVideoFiles .media-video video{height:2in}#publicPdfFiles .media-pdf .media-pdf-thumb{height:1in}}
+@media(max-width:600px){#publicGallery,#publicVideoFiles,#publicPdfFiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}#publicGallery{row-gap:0.3mm!important;column-gap:0.3mm!important}#publicGallery .media-photo img{width:100%;height:2.5in}#publicVideoFiles .media-video video{height:2in}#publicPdfFiles .media-pdf .media-pdf-thumb{height:1in}}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
