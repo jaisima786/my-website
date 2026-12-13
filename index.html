@@ -1156,6 +1156,8 @@ async function loadProfilePhoto(){
  const url=supabase.storage.from('gallery').getPublicUrl('profile/'+latest.name).data.publicUrl+'?v='+encodeURIComponent(latest.updated_at||latest.created_at||latest.name);
  document.querySelectorAll('.brand-photo,.quick-profile-photo').forEach(img=>img.src=url);
 }
+// Restore the saved profile photo on every page load.
+loadProfilePhoto();
 document.getElementById('profilePhotoUpload').addEventListener('click',async()=>{
  const input=document.getElementById('profilePhotoFile'),file=input.files&&input.files[0],status=document.getElementById('profilePhotoStatus'),button=document.getElementById('profilePhotoUpload');
  if(!file){status.textContent='पहिले फोटो छान्नुहोस्।';return}
