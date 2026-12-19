@@ -1019,6 +1019,20 @@ html body #publicPdfFiles .media-pdf .public-file-actions{
  padding:0!important;
  gap:8px!important;
 }
+
+/* Language translator tool */
+.translator-section{padding:54px 0;background:linear-gradient(125deg,#e9f8f2,#edf1ff)}
+.translator-card{max-width:760px;margin:0 auto;padding:22px;border:1px solid #ffffffa8;border-radius:18px;background:linear-gradient(145deg,#fff,#f0f5ff);box-shadow:0 8px 0 #b8c7e0,0 14px 28px #263c6425}
+.translator-card label{display:block;margin:12px 0 5px;font-weight:800;color:#24365b}
+.translator-card select,.translator-card textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#17243b;font:inherit}
+.translator-card textarea{resize:vertical;line-height:1.6}
+.translator-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.translator-button{border:0;border-radius:10px;padding:11px 17px;background:linear-gradient(145deg,#4b8df8,#3153c9);color:#fff;font-weight:800;box-shadow:0 4px 0 #233d9b;cursor:pointer}
+.translator-button.secondary{background:linear-gradient(145deg,#64748b,#334155);box-shadow:0 4px 0 #1e293b;margin-top:10px}
+.translator-button:disabled{opacity:.6;cursor:wait}
+.translator-status{min-height:24px;color:#245b4c;font-weight:700}
+.translator-note{font-size:12px;color:#64748b;margin-top:14px}
+@media(max-width:600px){.translator-card{padding:15px}.translator-actions .translator-button{flex:1}}
 </style>
 <meta name="theme-color" content="#edf3ff">
 </head>
@@ -1050,7 +1064,7 @@ html body #publicPdfFiles .media-pdf .public-file-actions{
 <a class="nav-menu-link" href="#important-files">3. File</a>
 <a class="nav-menu-link" href="#gallery">4. Gallery</a>
 <details class="nav-dropdown"><summary>5. Other</summary><div class="nav-dropdown-panel">
-<a href="#television">Television</a><a href="#education">Education Notes</a><a href="#newspapers">News &amp; Media</a><a href="#social-media">Social Media</a>
+<a href="#television">Television</a><a href="#education">Education Notes</a><a href="#newspapers">News &amp; Media</a><a href="#social-media">Social Media</a><a href="#language-translator">🌐 Language Translator</a>
 </div></details></nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Day night mode बदल्नुहोस्">🌙 Night</button><button class="admin-trigger" id="adminOpen" type="button">Admin Login</button><a class="updates-top" href="#siteUpdates">✦ नयाँ अपडेट</a></div></header>
 <style>
 #topFollowBar{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:10px;margin-left:auto;padding:0;background:transparent;white-space:nowrap}
@@ -1359,6 +1373,7 @@ html body #publicPdfFiles>.media-pdf .public-file-actions a:nth-child(2){order:1
 
 <div class="contactCard social-card address-social"><span class="social-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 44S8 28 8 18a16 16 0 1 1 32 0c0 10-16 26-16 26zm0-20a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" fill="currentColor"/></svg></span><span class="social-copy"><small>ठेगाना</small><strong>ब्रह्मपुरी–३, सर्लाही, नेपाल</strong></span></div>
 </div><div class="actions"><a class="btn primary" href="https://wa.me/9779808601667" target="_blank" rel="noopener">WhatsApp मा सन्देश पठाउनुहोस्</a></div></div></section>
+<section id="language-translator" class="translator-section"><div class="wrap"><div class="sectionHead"><small>LANGUAGE TOOLS</small><h2>🌐 Language Translator</h2><p>कुनै पनि भाषा पहिचान गरेर नेपाली, English, हिन्दी, اردو वा العربية मा अनुवाद गर्नुहोस्।</p></div><div class="translator-card"><label for="translatorSource">अनुवाद गर्नुपर्ने भाषा</label><select id="translatorSource"><option value="autodetect">Auto Detect (स्वतः पहिचान)</option><option value="ne">नेपाली</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt">Português</option><option value="ru">Русский</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option></select><label for="translatorTarget">कुन भाषामा अनुवाद गर्ने?</label><select id="translatorTarget"><option value="ne">नेपाली</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option></select><label for="translatorInput">आफ्नो Text लेख्नुहोस् वा Paste गर्नुहोस्</label><textarea id="translatorInput" rows="6" maxlength="5000" placeholder="यहाँ कुनै पनि भाषाको टेक्स्ट लेख्नुहोस्..."></textarea><div class="translator-actions"><button type="button" class="translator-button" id="translatorRun">अनुवाद गर्नुहोस्</button><button type="button" class="translator-button secondary" id="translatorClear">Clear</button></div><p class="translator-status" id="translatorStatus" role="status" aria-live="polite"></p><label for="translatorOutput">अनुवाद भएको नतिजा</label><textarea id="translatorOutput" rows="6" readonly placeholder="अनुवाद यहाँ देखिनेछ..."></textarea><button type="button" class="translator-button secondary" id="translatorCopy">Copy Translation</button><p class="translator-note">नोट: अनुवादका लागि MyMemory अनलाइन सेवा प्रयोग हुन्छ। इन्टरनेट आवश्यक छ र निःशुल्क सेवामा दैनिक प्रयोग सीमा हुन सक्छ।</p></div></div></section>
 </main>
 <div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
  <div class="admin-box">
@@ -1872,6 +1887,35 @@ clearUpdatesSearch?.addEventListener('click',()=>{updatesSearch.value='';filterP
 loadPublic();
 loadLinks();
 loadGallery();
+// Public language translator (MyMemory free translation endpoint)
+(function setupLanguageTranslator(){
+ const source=document.getElementById('translatorSource'),target=document.getElementById('translatorTarget');
+ const input=document.getElementById('translatorInput'),output=document.getElementById('translatorOutput');
+ const run=document.getElementById('translatorRun'),status=document.getElementById('translatorStatus');
+ if(!source||!target||!input||!output||!run)return;
+ run.addEventListener('click',async()=>{
+  const q=input.value.trim();if(!q){status.textContent='पहिले अनुवाद गर्न टेक्स्ट लेख्नुहोस्।';return}
+  if(source.value!=='autodetect'&&source.value===target.value){status.textContent='स्रोत र लक्ष्य भाषा फरक छान्नुहोस्।';return}
+  run.disabled=true;status.textContent='अनुवाद हुँदैछ...';output.value='';
+  try{
+   const pair=(source.value==='autodetect'?'autodetect':source.value)+'|'+target.value;
+   const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+encodeURIComponent(pair);
+   const response=await fetch(url);if(!response.ok)throw new Error('Translation service unavailable');
+   const data=await response.json();
+   if(data.responseStatus!==200||!data.responseData?.translatedText)throw new Error(data.responseDetails||'अनुवाद उपलब्ध भएन।');
+   output.value=data.responseData.translatedText;
+   status.textContent='अनुवाद पूरा भयो।';
+  }catch(error){status.textContent='अनुवाद हुन सकेन: '+(error.message||'इन्टरनेट जाँच गर्नुहोस्।');}
+  finally{run.disabled=false}
+ });
+ document.getElementById('translatorClear')?.addEventListener('click',()=>{input.value='';output.value='';status.textContent='';input.focus()});
+ document.getElementById('translatorCopy')?.addEventListener('click',async()=>{
+  if(!output.value){status.textContent='कपी गर्न अनुवाद छैन।';return}
+  try{await navigator.clipboard.writeText(output.value);status.textContent='अनुवाद कपी भयो।'}
+  catch(e){output.select();status.textContent='टेक्स्ट छानिएको छ; Ctrl+C थिचेर कपी गर्नुहोस्।'}
+ });
+})();
+
 loadPublicFiles('pdfs','publicPdfFiles','pdf');
 loadPublicFiles('videos','publicVideoFiles','video');
 async function loadPublic(){const {data,error}=await supabase.from('site_updates').select('id,title,body,created_at').order('created_at',{ascending:false});const pub=document.getElementById('publicUpdates'),section=document.getElementById('siteUpdates');section.style.display='block';pub.innerHTML='';if(error||!data?.length){const empty=document.createElement('p');empty.className='update-empty';empty.textContent='अहिलेसम्म कुनै नयाँ अपडेट प्रकाशित गरिएको छैन।';pub.append(empty);return}for(const p of data){const el=document.createElement('article');el.className='item';const dot=document.createElement('span');dot.className='dot';const wrap=document.createElement('div');const h=document.createElement('h3');h.textContent=p.title;const b=document.createElement('p');b.textContent=p.body;wrap.append(h,b);el.append(dot,wrap);pub.append(el)}}
